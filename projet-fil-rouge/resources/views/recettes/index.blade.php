@@ -18,7 +18,6 @@
             <th>Nom</th>
             <th>Description</th>
             <th>Catégorie</th>
-            <th>Visuel</th>
             <th>Temps de Préparation</th>
             <th>Nombre de Personnes</th>
             <th>Coût</th>
@@ -31,7 +30,6 @@
                 <td>{{ $recette->nom }}</td>
                 <td>{{ $recette->description }}</td>
                 <td>{{ $recette->categorie }}</td>
-                <td><img src="{{ $recette->visuel }}" alt="{{ $recette->nom }}" width="50"></td>
                 <td>{{ $recette->temps_preparation }} minutes</td>
                 <td>{{ $recette->nb_personnes }}</td>
                 <td>{{ $recette->cout }}</td>

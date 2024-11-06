@@ -15,4 +15,4 @@ Route::get('/contact', function () {
     return view('statiques.contact', ['titre' => 'Contact']);
 })->name('contact');
 
-Route::get('/recettes', [RecetteController::class, 'index'])->name('recettes.index');
+Route::resource('recettes', RecetteController::class);

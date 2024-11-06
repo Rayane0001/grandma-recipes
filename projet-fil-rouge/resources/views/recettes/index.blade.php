@@ -1,5 +1,6 @@
 <x-app :titre="'Liste des Recettes'">
     <h1>Liste des Recettes</h1>
+    <a href="{{ route('recettes.create') }}">Ajouter une nouvelle recette</a>
 
     @if ($recettes->isEmpty())
         <p>Aucune recette disponible.</p>
@@ -10,11 +11,7 @@
                 <th>ID</th>
                 <th>Nom</th>
                 <th>Description</th>
-                <th>Catégorie</th>
-                <th>Visuel</th>
-                <th>Temps de Préparation</th>
-                <th>Nombre de Personnes</th>
-                <th>Coût</th>
+                <th>Actions</th>
             </tr>
             </thead>
             <tbody>
@@ -23,11 +20,15 @@
                     <td>{{ $recette->id }}</td>
                     <td>{{ $recette->nom }}</td>
                     <td>{{ $recette->description }}</td>
-                    <td>{{ $recette->categorie }}</td>
-                    <td><img src="{{ $recette->visuel }}" alt="{{ $recette->nom }}" width="50"></td>
-                    <td>{{ $recette->temps_preparation }} minutes</td>
-                    <td>{{ $recette->nb_personnes }}</td>
-                    <td>{{ $recette->cout }}</td>
+                    <td>
+                        <a href="{{ route('recettes.show', $recette->id) }}">Détails</a> |
+                        <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a> |
+                        <form action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Supprimer</button>
+                        </form>
+                    </td>
                 </tr>
             @endforeach
             </tbody>

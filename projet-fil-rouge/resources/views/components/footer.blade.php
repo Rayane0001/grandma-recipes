@@ -1,3 +1,3 @@
-<div>
-    <!-- Let all your things have their places; let each part of your business have its time. - Benjamin Franklin -->
-</div>
+<footer>
+    <p>&copy; {{ date('Y') }} Les recettes de MamyLens. Tous droits réservés.</p>
+</footer>

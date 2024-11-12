@@ -4,13 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Recette;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
 
 class RecetteController extends Controller
 {
     public function index(Request $request)
     {
-        // Récupération et filtre par catégorie avec cookies
+        // Récupération des recettes avec gestion des cookies de catégorie
         $categorie = $request->input('categorie', Cookie::get('categorie', 'All'));
 
         if ($categorie === 'All') {
@@ -26,18 +25,25 @@ class RecetteController extends Controller
         return view('recettes.index', compact('recettes', 'categorie', 'categories'));
     }
 
+    // Méthode pour afficher le formulaire de création de recette
+    public function create()
+    {
+        return view('recettes.create');
+    }
+
     public function store(Request $request)
     {
-        // Validation et création de la recette
+        // Validation des données
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
             'categorie' => 'required|string|max:255',
         ]);
 
+        // Création de la recette
         $recette = Recette::create($validated);
 
-        // Message de succès
+        // Message de succès et redirection vers la liste des recettes
         return redirect()->route('recettes.index')
             ->with('type', 'primary')
             ->with('msg', 'Recette ajoutée avec succès !');

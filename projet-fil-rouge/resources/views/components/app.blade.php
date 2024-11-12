@@ -10,6 +10,11 @@
 <x-menu></x-menu>
 
 <main>
+    <!-- Affichage du message de session, s'il existe -->
+    @if(session('msg'))
+        <x-message-info :type="session('type')" :message="session('msg')"></x-message-info>
+    @endif
+
     {{ $slot }}
 </main>
 

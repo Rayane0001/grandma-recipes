@@ -1,38 +1,44 @@
 <x-app :titre="'Liste des Recettes'">
     <h1>Liste des Recettes</h1>
-    <a href="{{ route('recettes.create') }}">Ajouter une nouvelle recette</a>
 
-    @if ($recettes->isEmpty())
-        <p>Aucune recette disponible.</p>
-    @else
-        <table border="1">
-            <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nom</th>
-                <th>Description</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach ($recettes as $recette)
+    <div style="text-align: center; margin: 20px;">
+        <a href="{{ route('recettes.create') }}" style="background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">Ajouter une nouvelle recette</a>
+    </div>
+
+    <div class="table-container">
+        @if ($recettes->isEmpty())
+            <p style="text-align: center; color: #666; padding: 20px;">Aucune recette disponible.</p>
+        @else
+            <table>
+                <thead>
                 <tr>
-                    <td>{{ $recette->id }}</td>
-                    <td>{{ $recette->nom }}</td>
-                    <td>{{ $recette->description }}</td>
-                    <td>{{ $recette->categorie }}</td>
-                    <td>
-                        <a href="{{ route('recettes.show', $recette->id) }}">Détails</a> |
-                        <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a> |
-                        <form action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">Supprimer</button>
-                        </form>
-                    </td>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th>Catégorie</th>
+                    <th>Actions</th>
                 </tr>
-            @endforeach
-            </tbody>
-        </table>
-    @endif
+                </thead>
+                <tbody>
+                @foreach ($recettes as $recette)
+                    <tr>
+                        <td>{{ $recette->id }}</td>
+                        <td>{{ $recette->nom }}</td>
+                        <td>{{ $recette->description }}</td>
+                        <td>{{ $recette->categorie }}</td>
+                        <td class="actions">
+                            <a href="{{ route('recettes.show', $recette->id) }}">Détails</a>
+                            <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a>
+                            <form action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        @endif
+    </div>
 </x-app>

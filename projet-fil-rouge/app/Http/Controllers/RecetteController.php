@@ -74,26 +74,30 @@ class RecetteController extends Controller
         // Retourner la vue pour modifier la recette
         return view('recettes.edit', compact('recette'));
     }
-    public function update(Request $request, $id)
+
+    public function update(Request $request, Recette $recette)
     {
-        // Validation des données
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
-            'categorie' => 'required|string|max:255',
-            'temps_preparation' => 'nullable|integer|min:1',
-            'nb_personnes' => 'nullable|integer|min:1',
-            'cout' => 'nullable|integer|min:1|max:5',
+            'visuel' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        // Mise à jour de la recette
-        $recette = Recette::findOrFail($id);
+        // Suppression de l'ancien visuel s'il existe et s'il est remplacé
+        if ($request->hasFile('visuel') && $request->file('visuel')->isValid()) {
+            if ($recette->visuel) {
+                Storage::delete($recette->visuel);
+            }
+
+            $path = $request->file('visuel')->store('images');
+            $validated['visuel'] = $path;
+        }
+
         $recette->update($validated);
 
-        // Message de succès et redirection vers la liste des recettes
         return redirect()->route('recettes.index')
             ->with('type', 'primary')
-            ->with('msg', 'Recette modifiée avec succès !');
+            ->with('msg', 'Recette mise à jour avec succès !');
     }
 
     // Méthode pour supprimer une recette

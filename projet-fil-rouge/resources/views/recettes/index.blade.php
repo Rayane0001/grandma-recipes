@@ -5,6 +5,16 @@
         <a href="{{ route('recettes.create') }}" style="background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">Ajouter une nouvelle recette</a>
     </div>
 
+    <form method="GET" action="{{ route('recettes.index') }}" style="text-align: center; margin-bottom: 20px;">
+        <label for="categorie">Filtrer par catégorie :</label>
+        <select name="categorie" id="categorie" onchange="this.form.submit()">
+            <option value="All" {{ $categorie === 'All' ? 'selected' : '' }}>Toutes</option>
+            @foreach ($categories as $cat)
+                <option value="{{ $cat }}" {{ $categorie === $cat ? 'selected' : '' }}>{{ $cat }}</option>
+            @endforeach
+        </select>
+    </form>
+
     <div class="table-container">
         @if ($recettes->isEmpty())
             <p style="text-align: center; color: #666; padding: 20px;">Aucune recette disponible.</p>

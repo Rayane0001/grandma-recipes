@@ -10,20 +10,24 @@ class RecetteController extends Controller
 {
     public function index(Request $request)
     {
-        // Récupération des recettes avec gestion des cookies de catégorie
+        // Récupérer la catégorie sélectionnée depuis l'input ou le cookie
         $categorie = $request->input('categorie', Cookie::get('categorie', 'All'));
 
+        // Si "All" est sélectionné, afficher toutes les recettes et oublier le cookie
         if ($categorie === 'All') {
             $recettes = Recette::all();
             Cookie::queue(Cookie::forget('categorie'));
         } else {
+            // Sinon, filtrer les recettes par catégorie et sauvegarder le cookie
             $recettes = Recette::where('categorie', $categorie)->get();
-            Cookie::queue('categorie', $categorie, 10);
+            Cookie::queue('categorie', $categorie, 10); // Durée en minutes
         }
 
-        $categories = Recette::distinct('categorie')->pluck('categorie');
+        // Récupérer toutes les catégories pour le filtre
+        $categories = Recette::select('categorie')->distinct()->pluck('categorie');
 
-        return view('recettes.index', compact('recettes', 'categorie', 'categories'));
+        // Retourner la vue avec les recettes, catégories et le critère sélectionné
+        return view('recettes.index', compact('recettes', 'categories', 'categorie'));
     }
 
     // Méthode pour afficher le formulaire de création de recette

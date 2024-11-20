@@ -1,7 +1,7 @@
 <x-app :titre="'Modifier une Recette'">
     <h1>Modifier une Recette</h1>
 
-    <form action="{{ route('recettes.update', $recette->id) }}" method="POST">
+    <form action="{{ route('recettes.update', $recette->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -33,6 +33,11 @@
         <div>
             <label for="cout">Coût (1 à 5)</label>
             <input type="number" id="cout" name="cout" value="{{ $recette->cout }}">
+        </div>
+
+        <div>
+            <label for="visuel">Changer le visuel :</label>
+            <input type="file" name="visuel" id="visuel">
         </div>
 
         <button type="submit">Enregistrer</button>

@@ -36,13 +36,13 @@
                         <td>{{ $recette->nom }}</td>
                         <td>{{ $recette->description }}</td>
                         <td>{{ $recette->categorie }}</td>
-                        <td class="actions">
-                            <a href="{{ route('recettes.show', $recette->id) }}">Détails</a>
-                            <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a>
-                            <form action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
+                        <td>
+                            <a href="{{ route('recettes.show', $recette->id) }}">Détails</a> |
+                            <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a> |
+                            <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit">Supprimer</button>
+                                <button type="button" onclick="confirmDelete({{ $recette->id }})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px;">Supprimer</button>
                             </form>
                         </td>
                     </tr>
@@ -51,4 +51,25 @@
             </table>
         @endif
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </x-app>
+
+<script>
+    function confirmDelete(recetteId) {
+        Swal.fire({
+            title: 'Êtes-vous sûr ?',
+            text: "Cette action est irréversible.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Oui, supprimer',
+            cancelButtonText: 'Annuler'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById(`delete-form-${recetteId}`).submit();
+            }
+        });
+    }
+</script>

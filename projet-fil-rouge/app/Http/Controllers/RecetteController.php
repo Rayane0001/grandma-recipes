@@ -95,4 +95,16 @@ class RecetteController extends Controller
             ->with('type', 'primary')
             ->with('msg', 'Recette modifiée avec succès !');
     }
+
+    // Méthode pour supprimer une recette
+    public function destroy(Recette $recette)
+    {
+        // Suppression de la recette
+        $recette->delete();
+
+        // Redirection avec un message de succès
+        return redirect()->route('recettes.index')
+            ->with('type', 'success')
+            ->with('msg', 'Recette supprimée avec succès !');
+    }
 }

@@ -39,10 +39,13 @@ class RecetteController extends Controller
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
             'categorie' => 'required|string|max:255',
+            'temps_preparation' => 'nullable|integer|min:1',
+            'nb_personnes' => 'nullable|integer|min:1',
+            'cout' => 'nullable|integer|min:1|max:5',
         ]);
 
         // Création de la recette
-        $recette = Recette::create($validated);
+        Recette::create($validated);
 
         // Message de succès et redirection vers la liste des recettes
         return redirect()->route('recettes.index')

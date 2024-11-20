@@ -16,3 +16,4 @@ Route::get('/contact', function () {
 })->name('contact');
 
 Route::resource('recettes', RecetteController::class);
+Route::post('/recettes', [RecetteController::class, 'store'])->name('recettes.store');

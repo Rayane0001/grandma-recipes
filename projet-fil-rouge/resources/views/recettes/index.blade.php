@@ -20,6 +20,7 @@
                     <td>{{ $recette->id }}</td>
                     <td>{{ $recette->nom }}</td>
                     <td>{{ $recette->description }}</td>
+                    <td>{{ $recette->categorie }}</td>
                     <td>
                         <a href="{{ route('recettes.show', $recette->id) }}">Détails</a> |
                         <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a> |

@@ -17,9 +17,9 @@ return new class extends Migration
             $table->text('description');
             $table->string('categorie');
             $table->string('visuel')->nullable();
-            $table->integer('temps_preparation');
-            $table->integer('nb_personnes');
-            $table->tinyInteger('cout')->unsigned();
+            $table->integer('temps_preparation')->nullable();
+            $table->integer('nb_personnes')->nullable();
+            $table->integer('cout')->nullable();
             $table->timestamps();
         });
     }

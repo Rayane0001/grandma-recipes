@@ -32,34 +32,11 @@
         text-align: center;
     }
 
-    .dashboard-container h1 {
-        font-size: 2rem;
-        font-weight: bold;
-        margin-bottom: 1.5rem;
+    .text-blue-600 {
+        color: #3b82f6;
     }
 
-    .dashboard-container .button {
-        padding: 12px 24px;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: background-color 0.2s ease;
-    }
-
-    .button-primary {
-        background-color: #3498db;
-        color: white;
-    }
-
-    .button-primary:hover {
-        background-color: #2980b9;
-    }
-
-    .button-danger {
-        background-color: #e74c3c;
-        color: white;
-    }
-
-    .button-danger:hover {
-        background-color: #c0392b;
+    .text-center {
+        text-align: center;
     }
 </style>

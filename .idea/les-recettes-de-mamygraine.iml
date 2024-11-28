@@ -5,7 +5,6 @@
       <sourceFolder url="file://$MODULE_DIR$/projet-fil-rouge/app" isTestSource="false" packagePrefix="App\" />
       <sourceFolder url="file://$MODULE_DIR$/projet-fil-rouge/database/factories" isTestSource="false" packagePrefix="Database\Factories\" />
       <sourceFolder url="file://$MODULE_DIR$/projet-fil-rouge/database/seeders" isTestSource="false" packagePrefix="Database\Seeders\" />
-      <sourceFolder url="file://$MODULE_DIR$/projet-fil-rouge/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/projet-fil-rouge/tests" isTestSource="true" packagePrefix="Tests\" />
       <excludeFolder url="file://$MODULE_DIR$/projet-fil-rouge/storage/app" />
       <excludeFolder url="file://$MODULE_DIR$/projet-fil-rouge/storage/framework" />

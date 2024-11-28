@@ -24,9 +24,10 @@ Route::get('/home', function () {
 })->middleware(['auth'])->name('home');
 
 // Routes d'authentification
-Route::middleware('guest')->group(function () {
-    Route::view('/login', 'auth.login')->name('login');
-    Route::view('/register', 'auth.register')->name('register');
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
 });
 
 // Route protégée pour le tableau de bord

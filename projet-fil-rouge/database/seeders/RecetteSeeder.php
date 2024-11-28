@@ -2,13 +2,20 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Recette;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class RecetteSeeder extends Seeder
 {
-    public function run()
+    /**
+     * Exécute les seeds.
+     */
+    public function run(): void
     {
-        Recette::factory()->count(10)->create();
+        // Créer 5 utilisateurs avec des recettes associées
+        User::factory(5)->create()->each(function ($user) {
+            Recette::factory(3)->create(['user_id' => $user->id]);
+        });
     }
 }

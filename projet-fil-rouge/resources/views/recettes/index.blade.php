@@ -37,13 +37,17 @@
                         <td>{{ $recette->description }}</td>
                         <td>{{ $recette->categorie }}</td>
                         <td>
-                            <a href="{{ route('recettes.show', $recette->id) }}">Détails</a> |
-                            <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a> |
-                            <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="button" onclick="confirmDelete({{ $recette->id }})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px;">Supprimer</button>
-                            </form>
+                            <a href="{{ route('recettes.show', $recette->id) }}">Détails</a>
+
+                            @auth
+                                <!-- Boutons réservés aux utilisateurs connectés -->
+                                | <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a>
+                                | <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="button" onclick="confirmDelete({{ $recette->id }})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px;">Supprimer</button>
+                                </form>
+                            @endauth
                         </td>
                     </tr>
                 @endforeach

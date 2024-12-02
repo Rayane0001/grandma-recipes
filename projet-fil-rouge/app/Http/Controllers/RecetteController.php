@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Recette;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 
 class RecetteController extends Controller
 {
@@ -80,10 +81,13 @@ class RecetteController extends Controller
 
     public function update(Request $request, Recette $recette)
     {
+        // Vérifie si l'utilisateur peut modifier la recette
         if (Gate::denies('update-recette', $recette)) {
             return redirect()->route('recettes.show', ['recette' => $recette->id])
                 ->with('error', 'Vous n\'êtes pas autorisé à modifier cette recette.');
         }
+
+        // Validation des données
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
@@ -92,31 +96,42 @@ class RecetteController extends Controller
 
         // Suppression de l'ancien visuel s'il existe et s'il est remplacé
         if ($request->hasFile('visuel') && $request->file('visuel')->isValid()) {
+            // Suppression de l'ancien visuel si nécessaire
             if ($recette->visuel) {
                 Storage::delete($recette->visuel);
             }
 
+            // Téléchargement du nouveau visuel
             $path = $request->file('visuel')->store('images');
             $validated['visuel'] = $path;
         }
 
+        // Mise à jour de la recette
         $recette->update($validated);
 
+        // Message de succès et redirection vers la liste des recettes
         return redirect()->route('recettes.index')
             ->with('type', 'primary')
             ->with('msg', 'Recette mise à jour avec succès !');
     }
 
     // Méthode pour supprimer une recette
-    public function destroy(Recette $recette)
+    public function destroy(Request $request, int $recetteId)
     {
-        // Vérifie si l'utilisateur a le droit de supprimer la tâche
-        $this->authorize('delete', $recette);
+        // Récupérer la recette par son ID
+        $recette = Recette::findOrFail($recetteId);
 
-        // Logique de suppression
+        // Vérifie si l'utilisateur peut supprimer la recette
+        if (Gate::denies('delete-recette', $recette)) {
+            return redirect()->route('recettes.show', $recette->id)
+                ->with('error', 'Impossible de supprimer cette recette');
+        }
+
+        // Suppression de la recette
         $recette->delete();
 
-        return redirect()->route('taches.index')
-            ->with('success', 'Tâche supprimée avec succès.');
+        // Message de succès et redirection vers la liste des recettes
+        return redirect()->route('recettes.index')
+            ->with('success', 'Recette supprimée avec succès');
     }
 }

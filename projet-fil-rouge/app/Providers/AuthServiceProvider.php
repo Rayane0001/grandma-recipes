@@ -33,5 +33,9 @@ class AuthServiceProvider extends ServiceProvider {
         Gate::define('update-tache', function ($user, $tache) {
             return $user->id === $tache->user_id;
         });
+
+        Gate::define('admin-only', function ($user) {
+            return $user->role === 'admin';
+        });
     }
 }

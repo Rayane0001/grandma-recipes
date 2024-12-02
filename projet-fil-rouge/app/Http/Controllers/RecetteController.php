@@ -107,6 +107,10 @@ class RecetteController extends Controller
     // Méthode pour supprimer une recette
     public function destroy(Recette $recette)
     {
+        if (Gate::denies('delete-recette', $recette)) {
+            return redirect()->route('recettes.index')
+                ->with('error', 'Vous n\'êtes pas autorisé à supprimer cette recette.');
+        }
         // Suppression de la recette
         $recette->delete();
 

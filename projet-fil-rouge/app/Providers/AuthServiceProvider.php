@@ -2,30 +2,26 @@
 
 namespace App\Providers;
 
-use App\Models\SuiviExecution;
-use App\Policies\SuiviExecutionPolicy;
+use App\Models\Recette;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Foundation\Support\Providers\AppServiceProvider as ServiceProvider;
 
-class AuthServiceProvider extends ServiceProvider {
-    /**
-     * Les mappings des Policies.
-     *
-     * @var array
-     */
-    protected $policies = [
-        // 'App\Model' => 'App\Policies\ModelPolicy',
-        Tache::class => TachePolicy::class,
-    ];
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot()
+    {
+        // Enregistrement des Gates
+        Gate::define('delete-recette', function ($user, Recette $recette) {
+            return $user->id === $recette->user_id; // Autorise la suppression si l'utilisateur est le créateur
+        });
 
-    /**
-     * Enregistrer les services d'authentification/autorisation.
-     */
-    public function boot() {
-        $this->registerPolicies();
+        Gate::define('update-recette', function ($user, Recette $recette) {
+            return $user->id === $recette->user_id; // Autorise la modification si l'utilisateur est le créateur
+        });
 
-        Gate::define('delete-tache', function ($user, $tache) {
-            return $user->id === $tache->user_id;
+        Gate::define('create-recette', function ($user) {
+            return true; // Tous les utilisateurs peuvent créer une recette
         });
     }
 }
+

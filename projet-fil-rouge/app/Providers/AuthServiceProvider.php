@@ -9,7 +9,7 @@ use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvid
 
 class AuthServiceProvider extends ServiceProvider {
     /**
-     * The policy mappings for the application.
+     * Les mappings des Policies.
      *
      * @var array
      */
@@ -19,23 +19,13 @@ class AuthServiceProvider extends ServiceProvider {
     ];
 
     /**
-     * Register any authentication / authorization services.
-     *
-     * @return void
+     * Enregistrer les services d'authentification/autorisation.
      */
     public function boot() {
         $this->registerPolicies();
 
         Gate::define('delete-tache', function ($user, $tache) {
             return $user->id === $tache->user_id;
-        });
-
-        Gate::define('update-tache', function ($user, $tache) {
-            return $user->id === $tache->user_id;
-        });
-
-        Gate::define('admin-only', function ($user) {
-            return $user->role === 'admin';
         });
     }
 }

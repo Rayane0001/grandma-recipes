@@ -111,10 +111,10 @@ class RecetteController extends Controller
     public function destroy(Recette $recette)
     {
         // Vérifie si l'utilisateur a le droit de supprimer la tâche
-        $this->authorize('delete', $tache);
+        $this->authorize('delete', $recette);
 
         // Logique de suppression
-        $tache->delete();
+        $recette->delete();
 
         return redirect()->route('taches.index')
             ->with('success', 'Tâche supprimée avec succès.');

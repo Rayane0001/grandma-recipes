@@ -38,6 +38,9 @@ class RecetteController extends Controller
 
     public function store(Request $request)
     {
+        // Vérifie si l'utilisateur peut créer une recette
+        $this->authorize('create', Recette::class);
+
         // Validation des données
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
@@ -107,16 +110,13 @@ class RecetteController extends Controller
     // Méthode pour supprimer une recette
     public function destroy(Recette $recette)
     {
-        if (Gate::denies('delete-recette', $recette)) {
-            return redirect()->route('recettes.index')
-                ->with('error', 'Vous n\'êtes pas autorisé à supprimer cette recette.');
-        }
-        // Suppression de la recette
-        $recette->delete();
+        // Vérifie si l'utilisateur a le droit de supprimer la tâche
+        $this->authorize('delete', $tache);
 
-        // Redirection avec un message de succès
-        return redirect()->route('recettes.index')
-            ->with('type', 'success')
-            ->with('msg', 'Recette supprimée avec succès !');
+        // Logique de suppression
+        $tache->delete();
+
+        return redirect()->route('taches.index')
+            ->with('success', 'Tâche supprimée avec succès.');
     }
 }

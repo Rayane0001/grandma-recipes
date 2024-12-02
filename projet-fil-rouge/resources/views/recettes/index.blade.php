@@ -2,7 +2,9 @@
     <h1>Liste des Recettes</h1>
 
     <div style="text-align: center; margin: 20px;">
-        <a href="{{ route('recettes.create') }}" style="background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">Ajouter une nouvelle recette</a>
+        @can('create', App\Models\Recette::class)
+            <a href="{{ route('recettes.create') }}" style="background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">Ajouter une nouvelle recette</a>
+        @endcan
     </div>
 
     <form method="GET" action="{{ route('recettes.index') }}" style="text-align: center; margin-bottom: 20px;">
@@ -40,13 +42,17 @@
                             <a href="{{ route('recettes.show', $recette->id) }}">Détails</a>
 
                             @auth
-                                <!-- Boutons réservés aux utilisateurs connectés -->
-                                | <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a>
-                                | <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="button" onclick="confirmDelete({{ $recette->id }})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px;">Supprimer</button>
-                                </form>
+                                @can('update', $recette)
+                                    | <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a>
+                                @endcan
+
+                                @can('delete', $recette)
+                                    | <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="button" onclick="confirmDelete({{ $recette->id }})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px;">Supprimer</button>
+                                    </form>
+                                @endcan
                             @endauth
                         </td>
                     </tr>

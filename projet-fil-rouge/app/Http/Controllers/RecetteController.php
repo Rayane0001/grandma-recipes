@@ -77,6 +77,10 @@ class RecetteController extends Controller
 
     public function update(Request $request, Recette $recette)
     {
+        if (Gate::denies('update-recette', $recette)) {
+            return redirect()->route('recettes.show', ['recette' => $recette->id])
+                ->with('error', 'Vous n\'êtes pas autorisé à modifier cette recette.');
+        }
         $validated = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'required|string',

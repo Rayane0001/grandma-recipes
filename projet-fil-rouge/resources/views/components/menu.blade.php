@@ -5,6 +5,9 @@
             <li><a href="{{ route('presentation') }}" class="hover:underline">❔ A propos</a></li>
             <li><a href="{{ route('contact') }}" class="hover:underline">☎️ Contacts</a></li>
             <li><a href="{{ route('recettes.index') }}" class="hover:underline">🍽️ Recettes</a></li>
+            @auth
+                <li><a href="{{ route('dashboard') }}" class="hover:underline">📜 Dashboard</a></li>
+            @endauth
         </ul>
         <ul class="flex space-x-6">
             @auth

@@ -8,6 +8,15 @@ use Illuminate\Http\Request;
 class RecetteController extends Controller
 {
     /**
+     * Constructeur pour appliquer les middlewares.
+     */
+    public function __construct()
+    {
+        // S'assurer que tous les utilisateurs authentifiés et vérifiés peuvent accéder aux méthodes
+        $this->middleware(['auth', 'verified']);
+    }
+
+    /**
      * Affiche la liste des recettes.
      */
     public function index(Request $request)

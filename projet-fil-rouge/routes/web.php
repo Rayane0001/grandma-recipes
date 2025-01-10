@@ -2,8 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RecetteController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 /*
 |--------------------------------------------------------------------------
@@ -45,7 +47,6 @@ Route::middleware('guest')->group(function () {
     })->name('login.post');
 
     // Register POST
-// Register POST
     Route::post('/register', function (Request $request) {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -66,35 +67,22 @@ Route::middleware('guest')->group(function () {
     })->name('register.post');
 });
 
-// Routes protégées par authentication
-Route::middleware('auth')->group(function () {
-    // Page d'accueil et pages statiques
-    Route::get('/', function () {
-        return view('statiques.accueil', ['titre' => 'Accueil']);
-    })->name('accueil');
+// Routes de Vérification des Emails
+Route::get('/email/verify', function () {
+    return view('auth.verify-email');
+})->middleware('auth')->name('verification.notice');
 
-    Route::get('/presentation', function () {
-        return view('statiques.presentation', ['titre' => 'Présentation']);
-    })->name('presentation');
+Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+    $request->fulfill();
 
-    Route::get('/contact', function () {
-        return view('statiques.contact', ['titre' => 'Contact']);
-    })->name('contact');
+    return redirect('/dashboard')->with('success', 'Votre adresse email a été vérifiée.');
+})->middleware(['auth', 'signed'])->name('verification.verify');
 
-    // Tableau de bord protégé
-    Route::get('/dashboard', function () {
-        return view('dashboard', ['titre' => 'Tableau de bord']);
-    })->name('dashboard');
+Route::post('/email/resend', function (Request $request) {
+    $request->user()->sendEmailVerificationNotification();
 
-    // Routes resource pour les recettes
-    Route::resource('recettes', RecetteController::class);
-});
-
-// Déconnexion (protégée par middleware 'auth')
-Route::post('/logout', function () {
-    auth()->logout();
-    return redirect()->route('login')->with('success', 'Vous êtes déconnecté.');
-})->middleware('auth')->name('logout');
+    return back()->with('success', 'Un nouveau lien de vérification a été envoyé à votre adresse email.');
+})->middleware(['auth', 'throttle:6,1'])->name('verification.resend');
 
 // Routes protégées par authentication et vérification d'email
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -112,10 +100,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('contact');
 
     // Tableau de bord protégé avec vérification d'email
-    Route::get('/dashboard', function () {
-        return view('dashboard', ['titre' => 'Tableau de bord']);
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Routes resource pour les recettes
     Route::resource('recettes', RecetteController::class);
 });
+
+// Déconnexion (protégée par middleware 'auth')
+Route::post('/logout', function () {
+    auth()->logout();
+    return redirect()->route('login')->with('success', 'Vous êtes déconnecté.');
+})->middleware('auth')->name('logout');

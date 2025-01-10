@@ -30,12 +30,12 @@ class User extends Authenticatable implements MustVerifyEmail
         'role' => Role::class, // Cast en énumération
     ];
 
+    protected $attributes = [
+        'role' => Role::USER, // Par défaut, assigner Role::USER
+    ];
+
     public function recettes()
     {
         return $this->hasMany(Recette::class);
     }
-
-    protected $attributes = [
-        'role' => 'user', // Par défaut, tout utilisateur enregistré est un utilisateur
-    ];
 }

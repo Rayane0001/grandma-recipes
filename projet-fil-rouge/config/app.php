@@ -128,6 +128,7 @@ return [
         // Autres alias...
         'Hash' => Illuminate\Support\Facades\Hash::class,
         'Auth' => Illuminate\Support\Facades\Auth::class,
+        'Vite' => Illuminate\Support\Facades\Vite::class,
     ],
 
 ];

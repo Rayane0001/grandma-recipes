@@ -50,6 +50,20 @@
                 <input type="file" id="image" name="image" required class="w-full border border-gray-300 p-2 rounded mt-1">
             </div>
 
+            <div class="mb-4">
+                <label for="ingredients" class="block text-gray-700">Ingrédients</label>
+                <textarea id="ingredients" name="ingredients[]" required class="w-full border border-gray-300 p-2 rounded mt-1" placeholder="Exemple : Farine"></textarea>
+                <textarea id="quantites" name="quantites[]" required class="w-full border border-gray-300 p-2 rounded mt-1" placeholder="Exemple : 200g"></textarea>
+            </div>
+
+            <div id="ingredients-container"></div>
+
+            <div class="mb-4">
+                <button type="button" id="add-ingredient" class="bg-blue-500 text-white px-4 py-2 rounded">
+                    Ajouter un ingrédient
+                </button>
+            </div>
+
             <div class="text-center">
                 <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded">
                     Ajouter la Recette
@@ -57,4 +71,17 @@
             </div>
         </form>
     </div>
+
+    <script>
+        document.getElementById('add-ingredient').addEventListener('click', function () {
+            const container = document.getElementById('ingredients-container');
+            const ingredientInput = `
+            <div class="mb-4 flex space-x-2">
+                <textarea name="ingredients[]" required class="w-full border border-gray-300 p-2 rounded" placeholder="Exemple : Farine"></textarea>
+                <textarea name="quantites[]" required class="w-full border border-gray-300 p-2 rounded" placeholder="Exemple : 200g"></textarea>
+            </div>`;
+            container.insertAdjacentHTML('beforeend', ingredientInput);
+        });
+    </script>
+
 </x-app>

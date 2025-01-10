@@ -1,6 +1,5 @@
-
 @php use App\Models\Recette; @endphp
-@php use Illuminate\Support\Str @endphp;
+@php use Illuminate\Support\Str; @endphp
 
 <x-app :titre="'Liste des Recettes'">
     <div class="container mx-auto px-4 py-8">
@@ -50,6 +49,17 @@
                             <p><strong>Coût :</strong> {{ $recette->cout }}</p>
                         </div>
 
+                        <div class="mb-4">
+                            <h3 class="text-sm font-semibold text-gray-700">Ingrédients :</h3>
+                            <ul class="list-disc pl-5 text-gray-600">
+                                @foreach($recette->ingredients as $ingredient)
+                                    <li>
+                                        {{ $ingredient->nom }} - {{ $ingredient->pivot->quantite }}
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+
                         <div class="flex justify-between items-center">
                             <a href="{{ route('recettes.show', $recette->id) }}"
                                class="text-blue-500 hover:underline font-medium">Détails</a>
@@ -83,8 +93,6 @@
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        import Swal from "sweetalert2";
-
         function confirmDelete(recetteId) {
             Swal.fire({
                 title: 'Êtes-vous sûr ?',

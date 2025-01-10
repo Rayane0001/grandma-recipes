@@ -16,6 +16,7 @@
             @csrf
             @method('PUT')
 
+            <!-- Informations principales de la recette -->
             <div class="mb-4">
                 <label for="nom" class="block text-gray-700">Nom de la Recette</label>
                 <input type="text" id="nom" name="nom" value="{{ old('nom', $recette->nom) }}" required class="w-full border border-gray-300 p-2 rounded mt-1">
@@ -48,12 +49,32 @@
 
             <div class="mb-4">
                 <label for="image" class="block text-gray-700">Image</label>
-                <input type="file" id="image" name="image" required class="w-full border border-gray-300 p-2 rounded mt-1">
-                @if($recette->image)
+                <input type="file" id="image" name="image" class="w-full border border-gray-300 p-2 rounded mt-1">
+                @if ($recette->image)
                     <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}" class="mt-2 w-32 h-32 object-cover">
                 @endif
             </div>
 
+            <!-- Gestion des ingrédients -->
+            <div class="mb-4">
+                <label for="ingredients" class="block text-gray-700">Ingrédients</label>
+                @foreach ($recette->ingredients as $ingredient)
+                    <div class="mb-4 flex space-x-2">
+                        <select name="ingredients[]" required class="w-full border border-gray-300 p-2 rounded">
+                            @foreach ($ingredients as $ing)
+                                <option value="{{ $ing->id }}" {{ $ing->id == $ingredient->id ? 'selected' : '' }}>{{ $ing->nom }}</option>
+                            @endforeach
+                        </select>
+                        <input type="text" name="quantites[]" value="{{ old('quantites.' . $loop->index, $ingredient->pivot->quantite) }}" required class="w-full border border-gray-300 p-2 rounded" placeholder="Quantité">
+                    </div>
+                @endforeach
+                <div id="ingredients-container"></div>
+                <button type="button" id="add-ingredient" class="bg-blue-500 text-white px-4 py-2 rounded">
+                    Ajouter un ingrédient
+                </button>
+            </div>
+
+            <!-- Bouton de soumission -->
             <div class="text-center">
                 <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded">
                     Mettre à Jour la Recette
@@ -61,4 +82,21 @@
             </div>
         </form>
     </div>
+
+    <!-- Script pour ajouter des ingrédients dynamiquement -->
+    <script>
+        document.getElementById('add-ingredient').addEventListener('click', function () {
+            const container = document.getElementById('ingredients-container');
+            const ingredientInput = `
+                <div class="mb-4 flex space-x-2">
+                    <select name="ingredients[]" required class="w-full border border-gray-300 p-2 rounded">
+                        @foreach ($ingredients as $ing)
+            <option value="{{ $ing->id }}">{{ $ing->nom }}</option>
+                        @endforeach
+            </select>
+            <input type="text" name="quantites[]" required class="w-full border border-gray-300 p-2 rounded" placeholder="Quantité">
+        </div>`;
+            container.insertAdjacentHTML('beforeend', ingredientInput);
+        });
+    </script>
 </x-app>

@@ -57,8 +57,8 @@ class RecetteController extends Controller
             'temps_preparation' => 'required|integer|min:1',
             'nb_personnes' => 'required|integer|min:1',
             'cout' => 'required|numeric|min:1|max:5',
-            'ingredients' => 'required|array', // Validation des ingrédients
-            'ingredients.*' => 'exists:ingredients,id', // Vérifier que chaque ingrédient existe
+            'ingredients' => 'required|array',
+            'ingredients.*' => 'exists:ingredients,id',
             'quantites' => 'required|array',
             'quantites.*' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',

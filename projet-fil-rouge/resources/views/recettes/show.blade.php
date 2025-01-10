@@ -10,7 +10,25 @@
             <p class="mb-2"><strong>Nombre de personnes :</strong> {{ $recette->nb_personnes ?? 'Non spécifié' }}</p>
             <p class="mb-2"><strong>Coût :</strong> {{ $recette->cout ?? 'Non spécifié' }}</p>
             <p class="mb-2"><strong>Créée par :</strong> {{ $recette->user->name }}</p>
-            <p><strong>ID :</strong> {{ $recette->id }}</p>
+            <p class="mb-2"><strong>ID :</strong> {{ $recette->id }}</p>
+
+            <div class="mt-4">
+                <h4 class="text-lg font-bold text-gray-700 mb-2">Ingrédients :</h4>
+                <ul class="list-disc pl-6">
+                    @foreach($recette->ingredients as $ingredient)
+                        <li class="text-gray-600">
+                            {{ $ingredient->nom }} - {{ $ingredient->pivot->quantite }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+
+            @if($recette->image)
+                <div class="mt-6">
+                    <h4 class="text-lg font-bold text-gray-700 mb-2">Image de la Recette :</h4>
+                    <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}" class="rounded-lg shadow-md w-full max-w-sm">
+                </div>
+            @endif
         </div>
 
         <div class="mt-6 flex space-x-4">
@@ -29,6 +47,7 @@
             @endcan
         </div>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         function confirmDelete(recetteId) {

@@ -5,6 +5,18 @@ Bienvenue dans l'application **Les Recettes de Mamygraine**, un projet conçu po
 
 ---
 
+### Aperçu du site
+
+Voici un aperçu de l'application **Les Recettes de Mamygraine** :
+
+#### Page d'accueil
+![Page d'accueil](images/mamylens.png)
+
+#### Page recettes
+![Page recettes](images/recettes.png)
+
+**Note** : Ajoutez vos images dans le répertoire `images` à la racine du projet pour qu'elles soient correctement référencées dans le README.
+
 ## ✨ Versions
 
 ### Version **v1.1** :

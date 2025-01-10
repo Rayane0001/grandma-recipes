@@ -5,6 +5,18 @@ Bienvenue dans l'application **Les Recettes de Mamygraine**, un projet conçu po
 
 ---
 
+### Aperçu du site
+
+Voici un aperçu de l'application **Les Recettes de Mamygraine** :
+
+#### Page d'accueil
+![Page d'accueil](projet-fil-rouge/images/mamylens.png)
+
+#### Page recettes
+![Page recettes](projet-fil-rouge/images/recettes.png)
+
+**Note** : Ajoutez vos images dans le répertoire `images` à la racine du projet pour qu'elles soient correctement référencées dans le README.
+
 ## ✨ Versions
 
 ### Version **v1.1** :
@@ -55,11 +67,11 @@ Bienvenue dans l'application **Les Recettes de Mamygraine**, un projet conçu po
    ```
 
 4. **Configurez votre environnement**
-  - Dupliquez le fichier `.env.example` et renommez-le en `.env`.
-     ```bash
-      cp .env.example .env
-     ```
-    
+- Dupliquez le fichier `.env.example` et renommez-le en `.env`.
+   ```bash
+    cp .env.example .env
+   ```
+
 
 5. **Générez la clé d'application Laravel**
    ```bash
@@ -119,7 +131,7 @@ L'accès est variable en fonction du rôle. Vous pouvez accéder à un utilisate
 
 - **Email** : `robert.duchmol@domain.fr`
 - **Mot de passe** : `GrosSecret`
-- 
+-
 ---
 
 ## 📚 Documentation Laravel

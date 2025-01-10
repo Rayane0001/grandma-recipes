@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use App\Models\Recette;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Foundation\Support\Providers\AppServiceProvider as ServiceProvider;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {

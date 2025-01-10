@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Recette;
+use App\Models\Ingredient;
 use Illuminate\Http\Request;
 
 class RecetteController extends Controller
@@ -25,8 +26,8 @@ class RecetteController extends Controller
         $categories = Recette::select('categorie')->distinct()->pluck('categorie');
 
         $recettes = $categorie === 'All'
-            ? Recette::with('user')->get()
-            : Recette::with('user')->where('categorie', $categorie)->get();
+            ? Recette::with('ingredients')->get() // Chargement avec les ingrédients
+            : Recette::with('ingredients')->where('categorie', $categorie)->get();
 
         return view('recettes.index', compact('recettes', 'categories', 'categorie'));
     }
@@ -37,7 +38,9 @@ class RecetteController extends Controller
     public function create()
     {
         $this->authorize('create', Recette::class);
-        return view('recettes.create');
+
+        $ingredients = Ingredient::all(); // Liste des ingrédients disponibles
+        return view('recettes.create', compact('ingredients'));
     }
 
     /**
@@ -54,6 +57,10 @@ class RecetteController extends Controller
             'temps_preparation' => 'required|integer|min:1',
             'nb_personnes' => 'required|integer|min:1',
             'cout' => 'required|numeric|min:1|max:5',
+            'ingredients' => 'required|array', // Validation des ingrédients
+            'ingredients.*' => 'exists:ingredients,id', // Vérifier que chaque ingrédient existe
+            'quantites' => 'required|array',
+            'quantites.*' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
@@ -63,7 +70,14 @@ class RecetteController extends Controller
 
         $validated['user_id'] = auth()->id();
 
-        Recette::create($validated);
+        // Créer la recette
+        $recette = Recette::create($validated);
+
+        // Associer les ingrédients avec les quantités
+        $ingredients = collect($validated['ingredients'])->combine($validated['quantites']);
+        $ingredients->each(function ($quantite, $ingredientId) use ($recette) {
+            $recette->ingredients()->attach($ingredientId, ['quantite' => $quantite]);
+        });
 
         return redirect()->route('recettes.index')->with('success', 'Recette créée avec succès.');
     }
@@ -73,6 +87,7 @@ class RecetteController extends Controller
      */
     public function show(Recette $recette)
     {
+        $recette->load('ingredients'); // Charger les ingrédients associés
         return view('recettes.show', compact('recette'));
     }
 
@@ -82,7 +97,10 @@ class RecetteController extends Controller
     public function edit(Recette $recette)
     {
         $this->authorize('update', $recette);
-        return view('recettes.edit', compact('recette'));
+
+        $recette->load('ingredients'); // Charger les relations pour l'édition
+        $ingredients = Ingredient::all();
+        return view('recettes.edit', compact('recette', 'ingredients'));
     }
 
     /**
@@ -99,11 +117,14 @@ class RecetteController extends Controller
             'temps_preparation' => 'required|integer|min:1',
             'nb_personnes' => 'required|integer|min:1',
             'cout' => 'required|numeric|min:1|max:5',
+            'ingredients' => 'required|array',
+            'ingredients.*' => 'exists:ingredients,id',
+            'quantites' => 'required|array',
+            'quantites.*' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
-            // Supprimer l'ancienne image si elle existe
             if ($recette->image) {
                 \Storage::disk('public')->delete($recette->image);
             }
@@ -111,6 +132,13 @@ class RecetteController extends Controller
         }
 
         $recette->update($validated);
+
+        // Mettre à jour les ingrédients
+        $ingredients = collect($validated['ingredients'])->combine($validated['quantites']);
+        $recette->ingredients()->sync([]);
+        $ingredients->each(function ($quantite, $ingredientId) use ($recette) {
+            $recette->ingredients()->attach($ingredientId, ['quantite' => $quantite]);
+        });
 
         return redirect()->route('recettes.index')->with('success', 'Recette mise à jour avec succès.');
     }
@@ -122,11 +150,11 @@ class RecetteController extends Controller
     {
         $this->authorize('delete', $recette);
 
-        // Supprimer l'image associée à la recette si elle existe
         if ($recette->image) {
             \Storage::disk('public')->delete($recette->image);
         }
 
+        $recette->ingredients()->detach(); // Détacher les ingrédients
         $recette->delete();
 
         return redirect()->route('recettes.index')->with('success', 'Recette supprimée avec succès.');

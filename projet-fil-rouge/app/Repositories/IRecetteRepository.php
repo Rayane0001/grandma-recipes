@@ -2,18 +2,22 @@
 
 namespace App\Repositories;
 
-use App\Models\Recette;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
 
 interface IRecetteRepository
 {
-    public function all(): Collection;
+    public function all(string $cat = 'All'): Collection;
 
-    public function find(int $id): Recette;
+    public function find(int $id): object;
 
-    public function create(array $data): Recette;
+    public function create(array $data): object;
 
-    public function update(int $id, array $data): Recette;
+    public function update(int $id, array $data): object;
 
     public function delete(int $id): void;
+
+    public function categories(): array;
+
+    public function uploadImage(UploadedFile $file, int $id): object;
 }

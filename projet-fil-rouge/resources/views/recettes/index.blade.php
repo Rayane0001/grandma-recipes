@@ -1,18 +1,24 @@
+
+@php use App\Models\Recette; @endphp
+@php use Illuminate\Support\Str @endphp;
+
 <x-app :titre="'Liste des Recettes'">
     <div class="container mx-auto px-4 py-8">
         <h1 class="text-4xl font-extrabold text-center mb-12 text-gray-800">Liste des Recettes</h1>
 
         @if(auth()->check())
             <div class="mb-6 text-center">
-                <p class="text-gray-700">Rôle actuel : <span class="font-semibold">{{ auth()->user()->role->value ?? 'Aucun' }}</span></p>
+                <p class="text-gray-700">Rôle actuel : <span
+                        class="font-semibold">{{ auth()->user()->role->value ?? 'Aucun' }}</span></p>
             </div>
         @else
             <p class="text-center text-gray-700 mb-6">Non connecté</p>
         @endif
 
-        @can('create', \App\Models\Recette::class)
+        @can('create', Recette::class)
             <div class="flex justify-center mb-8">
-                <a href="{{ route('recettes.create') }}" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300">
+                <a href="{{ route('recettes.create') }}"
+                   class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300">
                     Ajouter une nouvelle recette
                 </a>
             </div>
@@ -22,9 +28,11 @@
             @forelse ($recettes as $recette)
                 <div class="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-lg transition duration-300">
                     @if($recette->image)
-                        <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}" class="w-full h-48 object-cover">
+                        <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}"
+                             class="w-full h-48 object-cover">
                     @else
-                        <img src="{{ asset('images/default.png') }}" alt="Image par défaut" class="w-full h-48 object-cover">
+                        <img src="{{ asset('images/default.png') }}" alt="Image par défaut"
+                             class="w-full h-48 object-cover">
                     @endif
 
                     <div class="p-4">
@@ -32,7 +40,8 @@
                         <p class="text-sm text-gray-600 mb-4">{{ Str::limit($recette->description, 100, '...') }}</p>
 
                         <div class="mb-4 flex items-center justify-between">
-                            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">{{ ucfirst($recette->categorie) }}</span>
+                            <span
+                                class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">{{ ucfirst($recette->categorie) }}</span>
                             <span class="text-sm text-gray-500">Pour {{ $recette->nb_personnes }} pers.</span>
                         </div>
 
@@ -42,17 +51,21 @@
                         </div>
 
                         <div class="flex justify-between items-center">
-                            <a href="{{ route('recettes.show', $recette->id) }}" class="text-blue-500 hover:underline font-medium">Détails</a>
+                            <a href="{{ route('recettes.show', $recette->id) }}"
+                               class="text-blue-500 hover:underline font-medium">Détails</a>
                             <div class="flex space-x-2">
                                 @can('update', $recette)
-                                    <a href="{{ route('recettes.edit', $recette->id) }}" class="text-yellow-500 hover:underline font-medium">Modifier</a>
+                                    <a href="{{ route('recettes.edit', $recette->id) }}"
+                                       class="text-yellow-500 hover:underline font-medium">Modifier</a>
                                 @endcan
 
                                 @can('delete', $recette)
-                                    <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST">
+                                    <form id="delete-form-{{ $recette->id }}"
+                                          action="{{ route('recettes.destroy', $recette->id) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="button" onclick="confirmDelete({{ $recette->id }})" class="text-red-500 hover:underline font-medium">
+                                        <button type="button" onclick="confirmDelete({{ $recette->id }})"
+                                                class="text-red-500 hover:underline font-medium">
                                             Supprimer
                                         </button>
                                     </form>
@@ -70,6 +83,8 @@
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
+        import Swal from "sweetalert2";
+
         function confirmDelete(recetteId) {
             Swal.fire({
                 title: 'Êtes-vous sûr ?',

@@ -35,4 +35,11 @@ class Recette extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function ingredients()
+    {
+        return $this->belongsToMany(Ingredient::class, 'recette_ingredient')
+            ->withPivot('quantite')
+            ->withTimestamps();
+    }
 }

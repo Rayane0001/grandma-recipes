@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
     {
         // Appelle le UsersSeeder pour créer les utilisateurs
         $this->call([
+            IngredientSeeder::class,
             UsersSeeder::class,
             RecetteSeeder::class, // Crée les recettes associées
         ]);

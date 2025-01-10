@@ -7,8 +7,6 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
-                'resources/images/Mamylens.webp',
-                'resources/css/fortify.css'
             ],
             refresh: true,
         }),

@@ -48,7 +48,7 @@ class RecettePolicy
      */
     public function create(User $user)
     {
-        $canCreate = in_array($user->role, [Role::USER, Role::ADMIN]);
+        $canCreate = $user->role === Role::USER || $user->role === Role::ADMIN;
         Log::info("Vérification de la permission 'create' pour l'utilisateur ID {$user->id}: " . ($canCreate ? 'Oui' : 'Non'));
         return $canCreate;
     }

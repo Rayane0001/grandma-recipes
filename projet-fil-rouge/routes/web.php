@@ -67,7 +67,7 @@ Route::middleware('guest')->group(function () {
     })->name('register.post');
 });
 
-// Routes de Vérification des Emails
+// Routes de Vvvérification des Emails
 Route::get('/email/verify', function () {
     return view('auth.verify-email');
 })->middleware('auth')->name('verification.notice');

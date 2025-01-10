@@ -51,10 +51,10 @@ class RecetteController extends Controller
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
             'categorie' => 'required|string|max:255',
-            'temps_preparation' => 'nullable|integer',
-            'nb_personnes' => 'nullable|integer',
-            'cout' => 'nullable|numeric',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'temps_preparation' => 'required|integer|min:1',
+            'nb_personnes' => 'required|integer|min:1',
+            'cout' => 'required|numeric|min:1|max:5',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
@@ -96,10 +96,10 @@ class RecetteController extends Controller
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
             'categorie' => 'required|string|max:255',
-            'temps_preparation' => 'nullable|integer',
-            'nb_personnes' => 'nullable|integer',
-            'cout' => 'nullable|numeric',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'temps_preparation' => 'required|integer|min:1',
+            'nb_personnes' => 'required|integer|min:1',
+            'cout' => 'required|numeric|min:1|max:5',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         if ($request->hasFile('image')) {

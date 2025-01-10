@@ -15,8 +15,6 @@ Voici un aperçu de l'application **Les Recettes de Mamygraine** :
 #### Page recettes
 ![Page recettes](projet-fil-rouge/images/recettes.png)
 
-**Note** : Ajoutez vos images dans le répertoire `images` à la racine du projet pour qu'elles soient correctement référencées dans le README.
-
 ## ✨ Versions
 
 ### Version **v1.1** :
@@ -131,7 +129,7 @@ L'accès est variable en fonction du rôle. Vous pouvez accéder à un utilisate
 
 - **Email** : `robert.duchmol@domain.fr`
 - **Mot de passe** : `GrosSecret`
--
+
 ---
 
 ## 📚 Documentation Laravel

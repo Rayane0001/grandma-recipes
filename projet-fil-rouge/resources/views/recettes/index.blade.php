@@ -5,6 +5,7 @@
     <div class="container mx-auto px-4 py-8">
         <h1 class="text-4xl font-extrabold text-center mb-12 text-gray-800">Liste des Recettes</h1>
 
+        <!-- Affichage du rôle de l'utilisateur -->
         @if(auth()->check())
             <div class="mb-6 text-center">
                 <p class="text-gray-700">Rôle actuel : <span
@@ -14,24 +15,56 @@
             <p class="text-center text-gray-700 mb-6">Non connecté</p>
         @endif
 
+        <!-- Bouton pour ajouter une nouvelle recette -->
         @can('create', Recette::class)
             <div class="flex justify-center mb-8">
-                <a href="{{ route('recettes.create') }}"
-                   class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300">
+                <a href="{{ route('recettes.create') }}" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300">
                     Ajouter une nouvelle recette
                 </a>
             </div>
         @endcan
 
+        <!-- Formulaire de filtre -->
+        <form method="GET" action="{{ route('recettes.index') }}" class="mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- Filtrage par catégorie -->
+                <select name="categorie" class="border p-2 rounded">
+                    <option value="">Toutes les catégories</option>
+                    @foreach ($categories as $categorie)
+                        <option value="{{ $categorie }}" {{ request('categorie') === $categorie ? 'selected' : '' }}>
+                            {{ ucfirst($categorie) }}
+                        </option>
+                    @endforeach
+                </select>
+
+                <!-- Filtrage par temps -->
+                <input type="number" name="temps" placeholder="Temps max (min)" value="{{ request('temps') }}" class="border p-2 rounded">
+
+                <!-- Filtrage par coût -->
+                <select name="cout" class="border p-2 rounded">
+                    <option value="">Tous les coûts</option>
+                    @for ($i = 1; $i <= 5; $i++)
+                        <option value="{{ $i }}" {{ request('cout') == $i ? 'selected' : '' }}>
+                            {{ $i }}
+                        </option>
+                    @endfor
+                </select>
+
+                <!-- Bouton de filtrage -->
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+                    Filtrer
+                </button>
+            </div>
+        </form>
+
+        <!-- Liste des recettes -->
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
             @forelse ($recettes as $recette)
                 <div class="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-lg transition duration-300">
                     @if($recette->image)
-                        <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}"
-                             class="w-full h-48 object-cover">
+                        <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}" class="w-full h-48 object-cover">
                     @else
-                        <img src="{{ asset('images/default.png') }}" alt="Image par défaut"
-                             class="w-full h-48 object-cover">
+                        <img src="{{ asset('images/default.png') }}" alt="Image par défaut" class="w-full h-48 object-cover">
                     @endif
 
                     <div class="p-4">
@@ -39,8 +72,7 @@
                         <p class="text-sm text-gray-600 mb-4">{{ Str::limit($recette->description, 100, '...') }}</p>
 
                         <div class="mb-4 flex items-center justify-between">
-                            <span
-                                class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">{{ ucfirst($recette->categorie) }}</span>
+                            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">{{ ucfirst($recette->categorie) }}</span>
                             <span class="text-sm text-gray-500">Pour {{ $recette->nb_personnes }} pers.</span>
                         </div>
 
@@ -61,21 +93,17 @@
                         </div>
 
                         <div class="flex justify-between items-center">
-                            <a href="{{ route('recettes.show', $recette->id) }}"
-                               class="text-blue-500 hover:underline font-medium">Détails</a>
+                            <a href="{{ route('recettes.show', $recette->id) }}" class="text-blue-500 hover:underline font-medium">Détails</a>
                             <div class="flex space-x-2">
                                 @can('update', $recette)
-                                    <a href="{{ route('recettes.edit', $recette->id) }}"
-                                       class="text-yellow-500 hover:underline font-medium">Modifier</a>
+                                    <a href="{{ route('recettes.edit', $recette->id) }}" class="text-yellow-500 hover:underline font-medium">Modifier</a>
                                 @endcan
 
                                 @can('delete', $recette)
-                                    <form id="delete-form-{{ $recette->id }}"
-                                          action="{{ route('recettes.destroy', $recette->id) }}" method="POST">
+                                    <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="button" onclick="confirmDelete({{ $recette->id }})"
-                                                class="text-red-500 hover:underline font-medium">
+                                        <button type="button" onclick="confirmDelete({{ $recette->id }})" class="text-red-500 hover:underline font-medium">
                                             Supprimer
                                         </button>
                                     </form>

@@ -22,25 +22,22 @@ class RecetteController extends Controller
      */
     public function index(Request $request)
     {
-        $categorie = $request->input('categorie', 'All');
         $categories = Recette::select('categorie')->distinct()->pluck('categorie');
+        $niveaux = ['Facile', 'Moyen', 'Difficile']; // Exemple de niveaux prédéfinis
 
-        $recettes = $categorie === 'All'
-            ? Recette::with('ingredients')->get() // Chargement avec les ingrédients
-            : Recette::with('ingredients')->where('categorie', $categorie)->get();
+        $recettes = Recette::with('ingredients')
+            ->when($request->input('categorie'), function ($query, $categorie) {
+                $query->where('categorie', $categorie);
+            })
+            ->when($request->input('cout'), function ($query, $cout) {
+                $query->where('cout', $cout);
+            })
+            ->when($request->input('temps'), function ($query, $temps) {
+                $query->where('temps_preparation', '<=', $temps);
+            })
+            ->get();
 
-        return view('recettes.index', compact('recettes', 'categories', 'categorie'));
-    }
-
-    /**
-     * Affiche le formulaire de création d'une nouvelle recette.
-     */
-    public function create()
-    {
-        $this->authorize('create', Recette::class);
-
-        $ingredients = Ingredient::all(); // Liste des ingrédients disponibles
-        return view('recettes.create', compact('ingredients'));
+        return view('recettes.index', compact('recettes', 'categories', 'niveaux'));
     }
 
     /**

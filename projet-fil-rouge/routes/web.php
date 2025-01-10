@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use App\Http\Controllers\IngredientController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -156,3 +158,5 @@ Route::post('/logout', function () {
     Auth::logout();
     return redirect()->route('login')->with('success', 'Vous êtes déconnecté.');
 })->middleware('auth')->name('logout');
+
+Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients.index');

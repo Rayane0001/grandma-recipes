@@ -156,4 +156,18 @@ class RecetteController extends Controller
 
         return redirect()->route('recettes.index')->with('success', 'Recette supprimée avec succès.');
     }
+
+    /**
+     * Affiche le formulaire de création d'une nouvelle recette.
+     */
+    public function create()
+    {
+        $this->authorize('create', Recette::class);
+
+        // Récupérer tous les ingrédients disponibles pour les afficher dans le formulaire
+        $ingredients = Ingredient::all();
+
+        return view('recettes.create', compact('ingredients'));
+    }
+
 }

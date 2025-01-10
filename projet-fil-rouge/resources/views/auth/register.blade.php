@@ -1,5 +1,21 @@
 <div class="wrap">
-    <form class="login-form" action="{{route('register')}}" method="post">
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <form class="login-form" action="{{route('register.post')}}" method="post">
         @csrf
         <div class="form-header">
             <h3>Enregistrement</h3>
@@ -7,11 +23,11 @@
         </div>
         <!--Nom Input-->
         <div class="form-group">
-            <input type="text" name="name" class="form-input" placeholder="Prénom Nom">
+            <input type="text" name="name" class="form-input" placeholder="Prénom Nom" value="{{ old('name') }}">
         </div>
         <!--Email Input-->
         <div class="form-group">
-            <input type="text" name="email" class="form-input" placeholder="email@exemple.com">
+            <input type="text" name="email" class="form-input" placeholder="email@exemple.com" value="{{ old('email') }}">
         </div>
         <!--Password Input-->
         <div class="form-group">
@@ -21,7 +37,7 @@
         <div class="form-group">
             <input type="password" name="password_confirmation" class="form-input" placeholder="Confirmez mot de passe">
         </div>
-        <!--Login Button-->
+        <!--Register Button-->
         <div class="form-group">
             <button class="form-button" type="submit">Enregistrement</button>
         </div>

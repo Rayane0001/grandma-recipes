@@ -1,12 +1,24 @@
 <x-app :titre="'Liste des Recettes'">
     <h1>Liste des Recettes</h1>
 
+    <!-- Debug : Affiche le rôle et les permissions -->
+    @if(auth()->check())
+        <p>Rôle actuel : {{ auth()->user()->role ?? 'Aucun' }}</p>
+        <p>Test - Peut créer : {{ auth()->user()->can('create', App\Models\Recette::class) ? 'Oui' : 'Non' }}</p>
+        <p>Test - Peut modifier : {{ $recettes->isNotEmpty() && auth()->user()->can('update', $recettes->first()) ? 'Oui' : 'Non' }}</p>
+        <p>Test - Peut supprimer : {{ $recettes->isNotEmpty() && auth()->user()->can('delete', $recettes->first()) ? 'Oui' : 'Non' }}</p>
+    @else
+        <p>Non connecté</p>
+    @endif
+
+    <!-- Bouton Ajouter -->
     <div style="text-align: center; margin: 20px;">
         @can('create', App\Models\Recette::class)
             <a href="{{ route('recettes.create') }}" style="background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">Ajouter une nouvelle recette</a>
         @endcan
     </div>
 
+    <!-- Filtrage des recettes -->
     <form method="GET" action="{{ route('recettes.index') }}" style="text-align: center; margin-bottom: 20px;">
         <label for="categorie">Filtrer par catégorie :</label>
         <select name="categorie" id="categorie" onchange="this.form.submit()">
@@ -17,6 +29,7 @@
         </select>
     </form>
 
+    <!-- Liste des Recettes -->
     <div class="table-container">
         @if ($recettes->isEmpty())
             <p style="text-align: center; color: #666; padding: 20px;">Aucune recette disponible.</p>
@@ -44,6 +57,8 @@
                             @auth
                                 @can('update', $recette)
                                     | <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a>
+                                @else
+                                    | <span>Modifier (non autorisé)</span>
                                 @endcan
 
                                 @can('delete', $recette)
@@ -52,6 +67,8 @@
                                         @method('DELETE')
                                         <button type="button" onclick="confirmDelete({{ $recette->id }})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px;">Supprimer</button>
                                     </form>
+                                @else
+                                    | <span>Supprimer (non autorisé)</span>
                                 @endcan
                             @endauth
                         </td>

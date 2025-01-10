@@ -1,12 +1,18 @@
 <x-app :titre="'Liste des Recettes'">
     <div class="container mx-auto px-4 py-8">
-        <h1 class="text-4xl font-extrabold text-center mb-12 text-gray-800">Liste des Recettes</h1>
+
+        <!-- Titre principal -->
+        <h1 class="text-5xl font-extrabold text-center mb-12 text-gray-800">
+            📜 Liste des Recettes
+        </h1>
+
 
         <!-- Affichage du rôle de l'utilisateur -->
         @if(auth()->check())
             <div class="mb-6 text-center">
-                <p class="text-gray-700">Rôle actuel : <span
-                            class="font-semibold">{{ auth()->user()->role->value ?? 'Aucun' }}</span></p>
+                <p class="text-gray-700">
+                    Rôle actuel : <span class="font-semibold">{{ auth()->user()->role->value ?? 'Aucun' }}</span>
+                </p>
             </div>
         @else
             <p class="text-center text-gray-700 mb-6">Non connecté</p>
@@ -27,15 +33,6 @@
                 Recettes économiques
             </a>
         </div>
-
-        <!-- Bouton pour ajouter une nouvelle recette -->
-        @can('create', Recette::class)
-            <div class="flex justify-center mb-8">
-                <a href="{{ route('recettes.create') }}" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300">
-                    Ajouter une nouvelle recette
-                </a>
-            </div>
-        @endcan
 
         <!-- Formulaire de filtre -->
         <form method="GET" action="{{ route('recettes.index') }}" class="mb-8">
@@ -70,18 +67,33 @@
             </div>
         </form>
 
+        <!-- Bouton pour ajouter une nouvelle recette -->
+        @can('create', App\Models\Recette::class)
+            <div class="mb-6 flex justify-center">
+                <a href="{{ route('recettes.create') }}"
+                   class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300">
+                    ➕ Ajouter une nouvelle recette
+                </a>
+            </div>
+        @endcan
+
         <!-- Liste des recettes -->
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
             @forelse ($recettes as $recette)
                 <div class="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-lg transition duration-300">
+                    <!-- Image de la recette -->
                     @if($recette->image)
                         <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}" class="w-full h-48 object-cover">
                     @else
                         <img src="{{ asset('images/default.png') }}" alt="Image par défaut" class="w-full h-48 object-cover">
                     @endif
 
+                    <!-- Contenu de la carte -->
                     <div class="p-4">
+                        <!-- Titre de la recette -->
                         <h2 class="text-lg font-bold text-gray-800 mb-2">{{ $recette->nom }}</h2>
+
+                        <!-- Description courte -->
                         <p class="text-sm text-gray-600 mb-4">{{ Str::limit($recette->description, 100, '...') }}</p>
 
                         <!-- Note moyenne -->
@@ -92,39 +104,9 @@
                             </span>
                         </div>
 
-                        <!-- Formulaire pour noter une recette -->
-                        @auth
-                            <form action="{{ route('recettes.addRating', $recette->id) }}" method="POST" class="mb-4">
-                                @csrf
-                                <div class="flex items-center space-x-2">
-                                    <label for="note-{{ $recette->id }}" class="text-sm">Votre note :</label>
-                                    <input
-                                            type="number"
-                                            name="note"
-                                            id="note-{{ $recette->id }}"
-                                            min="0"
-                                            max="5"
-                                            step="0.1"
-                                            class="border rounded-md p-1 w-16"
-                                            required
-                                    >
-                                    <button
-                                            type="submit"
-                                            class="bg-blue-500 text-white px-2 py-1 rounded-lg hover:bg-blue-600 text-sm">
-                                        Noter
-                                    </button>
-                                </div>
-                            </form>
-                        @endauth
-
                         <div class="mb-4 flex items-center justify-between">
                             <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">{{ ucfirst($recette->categorie) }}</span>
                             <span class="text-sm text-gray-500">Pour {{ $recette->nb_personnes }} pers.</span>
-                        </div>
-
-                        <div class="mb-4">
-                            <p><strong>Temps :</strong> {{ $recette->temps_preparation }} min</p>
-                            <p><strong>Coût :</strong> {{ $recette->cout }}</p>
                         </div>
 
                         <div class="flex justify-between items-center">

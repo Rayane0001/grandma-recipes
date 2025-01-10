@@ -1,46 +1,62 @@
 <x-app :titre="'Détails de la Recette'">
-    <div class="container mx-auto px-4 py-8">
-        <h1 class="text-4xl font-extrabold text-center mb-8 text-gray-800">Détails de la Recette</h1>
+    <div class="container mx-auto px-4 py-12">
+        <h1 class="text-4xl font-extrabold text-center mb-12 text-gray-800">Détails de la Recette</h1>
 
-        <div class="bg-white shadow-md rounded-lg p-6">
-            <h3 class="text-2xl font-bold text-gray-800 mb-4">{{ $recette->nom }}</h3>
-            <p class="mb-2"><strong>Description :</strong> {{ $recette->description }}</p>
-            <p class="mb-2"><strong>Catégorie :</strong> {{ $recette->categorie }}</p>
-            <p class="mb-2"><strong>Temps de préparation :</strong> {{ $recette->temps_preparation ?? 'Non spécifié' }} minutes</p>
-            <p class="mb-2"><strong>Nombre de personnes :</strong> {{ $recette->nb_personnes ?? 'Non spécifié' }}</p>
-            <p class="mb-2"><strong>Coût :</strong> {{ $recette->cout ?? 'Non spécifié' }}</p>
-            <p class="mb-2"><strong>Créée par :</strong> {{ $recette->user->name }}</p>
-            <p class="mb-2"><strong>ID :</strong> {{ $recette->id }}</p>
+        <div class="bg-white shadow-lg rounded-lg p-8 max-w-4xl mx-auto">
+            <!-- Titre de la recette -->
+            <h3 class="text-3xl font-bold text-gray-800 mb-6">{{ $recette->nom }}</h3>
 
-            <div class="mt-4">
-                <h4 class="text-lg font-bold text-gray-700 mb-2">Ingrédients :</h4>
-                <ul class="list-disc pl-6">
+            <!-- Informations principales -->
+            <div class="space-y-4 text-gray-700">
+                <p><strong class="font-semibold">Description :</strong> {{ $recette->description }}</p>
+                <p><strong class="font-semibold">Catégorie :</strong> {{ $recette->categorie }}</p>
+                <p><strong class="font-semibold">Temps de préparation :</strong> {{ $recette->temps_preparation ?? 'Non spécifié' }} minutes</p>
+                <p><strong class="font-semibold">Nombre de personnes :</strong> {{ $recette->nb_personnes ?? 'Non spécifié' }}</p>
+                <p><strong class="font-semibold">Coût :</strong> {{ $recette->cout ?? 'Non spécifié' }}</p>
+                <p><strong class="font-semibold">Créée par :</strong> {{ $recette->user->name }}</p>
+                <p><strong class="font-semibold">ID :</strong> {{ $recette->id }}</p>
+            </div>
+
+            <!-- Liste des ingrédients -->
+            <div class="mt-8">
+                <h4 class="text-2xl font-bold text-gray-800 mb-4">Ingrédients :</h4>
+                <ul class="list-disc pl-8 space-y-2">
                     @foreach($recette->ingredients as $ingredient)
                         <li class="text-gray-600">
-                            {{ $ingredient->nom }} - {{ $ingredient->pivot->quantite }}
+                            <span class="font-semibold">{{ $ingredient->nom }}</span> - {{ $ingredient->pivot->quantite }}
                         </li>
                     @endforeach
                 </ul>
             </div>
 
+            <!-- Image de la recette -->
             @if($recette->image)
-                <div class="mt-6">
-                    <h4 class="text-lg font-bold text-gray-700 mb-2">Image de la Recette :</h4>
-                    <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}" class="rounded-lg shadow-md w-full max-w-sm">
+                <div class="mt-10">
+                    <h4 class="text-2xl font-bold text-gray-800 mb-4">Image de la Recette :</h4>
+                    <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}"
+                         class="rounded-lg shadow-lg w-full max-w-lg mx-auto">
                 </div>
             @endif
         </div>
 
-        <div class="mt-6 flex space-x-4">
-            <a href="{{ route('recettes.index') }}" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Retour à la liste des recettes</a>
+        <!-- Boutons d'action -->
+        <div class="mt-10 flex justify-center space-x-4">
+            <a href="{{ route('recettes.index') }}"
+               class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold shadow-md">
+                Retour à la liste des recettes
+            </a>
             @can('update', $recette)
-                <a href="{{ route('recettes.edit', $recette->id) }}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">Modifier</a>
+                <a href="{{ route('recettes.edit', $recette->id) }}"
+                   class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold shadow-md">
+                    Modifier
+                </a>
             @endcan
             @can('delete', $recette)
                 <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST">
                     @csrf
                     @method('DELETE')
-                    <button type="button" onclick="confirmDelete({{ $recette->id }})" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
+                    <button type="button" onclick="confirmDelete({{ $recette->id }})"
+                            class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-semibold shadow-md">
                         Supprimer
                     </button>
                 </form>
@@ -48,6 +64,7 @@
         </div>
     </div>
 
+    <!-- Script de confirmation pour la suppression -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         function confirmDelete(recetteId) {

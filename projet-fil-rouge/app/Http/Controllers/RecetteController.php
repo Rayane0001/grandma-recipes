@@ -166,7 +166,8 @@ class RecetteController extends Controller
     public function showRandom()
     {
         $recettes = Recette::inRandomOrder()->take(5)->get();
-        return view('recettes.random', compact('recettes'));
+        $categories = Recette::distinct()->pluck('categorie'); // Récupère les catégories uniques
+        return view('recettes.random', compact('recettes', 'categories'));
     }
 
     /**

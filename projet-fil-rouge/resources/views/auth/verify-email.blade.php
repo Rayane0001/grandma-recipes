@@ -13,7 +13,7 @@
             Si vous n'avez pas reçu l'email,
         <form method="POST" action="{{ route('verification.resend') }}" class="inline">
             @csrf
-            <button type="submit" class="text-blue-600 underline">cliquez ici pour en recevoir un autre.</button>
+            <button type="submit" class="text-blue-600 underline">cliquez ici pour en recevoir un mail.</button>
         </form>
         </p>
     </div>

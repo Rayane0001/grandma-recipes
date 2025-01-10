@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Recette;
 use App\Models\Ingredient;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class RecetteController extends Controller
 {
@@ -170,4 +171,32 @@ class RecetteController extends Controller
         return view('recettes.create', compact('ingredients'));
     }
 
+    public function showByCategory(string $categorie)
+    {
+        $recettes = Recette::with('ingredients')
+            ->where('categorie', $categorie)
+            ->get();
+
+        return view('recettes.categorie', compact('recettes', 'categorie'));
+    }
+
+    public function showRandom()
+    {
+        $recettes = Recette::inRandomOrder()->take(5)->get();
+        return view('recettes.random', compact('recettes'));
+    }
+
+
+    public function topRated()
+    {
+        $recettes = Recette::orderBy('rating', 'desc')->take(10)->get();
+        return view('recettes.top-rated', compact('recettes'));
+    }
+
+
+    public function showEconomical()
+    {
+        $recettes = Recette::orderBy('cout', 'asc')->take(5)->get();
+        return view('recettes.economiques', compact('recettes'));
+    }
 }

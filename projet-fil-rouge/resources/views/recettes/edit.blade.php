@@ -47,12 +47,19 @@
                 <input type="number" id="cout" name="cout" value="{{ old('cout', $recette->cout) }}" required min="1" max="5" class="w-full border border-gray-300 p-2 rounded mt-1">
             </div>
 
+            <!-- Image -->
             <div class="mb-4">
                 <label for="image" class="block text-gray-700">Image</label>
                 <input type="file" id="image" name="image" class="w-full border border-gray-300 p-2 rounded mt-1">
-                @if ($recette->image)
-                    <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}" class="mt-2 w-32 h-32 object-cover">
-                @endif
+
+                <!-- Affiche l'image actuelle ou une image par défaut -->
+                <div class="mt-4">
+                    <img
+                        src="{{ $recette->image ? asset('storage/' . $recette->image) : asset('images/default.png') }}"
+                        alt="{{ $recette->nom }}"
+                        class="w-32 h-32 object-cover rounded"
+                    >
+                </div>
             </div>
 
             <!-- Gestion des ingrédients -->

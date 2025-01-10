@@ -1,6 +1,3 @@
-@php use App\Models\Recette; @endphp
-@php use Illuminate\Support\Str; @endphp
-
 <x-app :titre="'Liste des Recettes'">
     <div class="container mx-auto px-4 py-8">
         <h1 class="text-4xl font-extrabold text-center mb-12 text-gray-800">Liste des Recettes</h1>
@@ -9,7 +6,7 @@
         @if(auth()->check())
             <div class="mb-6 text-center">
                 <p class="text-gray-700">Rôle actuel : <span
-                        class="font-semibold">{{ auth()->user()->role->value ?? 'Aucun' }}</span></p>
+                            class="font-semibold">{{ auth()->user()->role->value ?? 'Aucun' }}</span></p>
             </div>
         @else
             <p class="text-center text-gray-700 mb-6">Non connecté</p>
@@ -87,6 +84,39 @@
                         <h2 class="text-lg font-bold text-gray-800 mb-2">{{ $recette->nom }}</h2>
                         <p class="text-sm text-gray-600 mb-4">{{ Str::limit($recette->description, 100, '...') }}</p>
 
+                        <!-- Note moyenne -->
+                        <div class="mb-2">
+                            <strong>Note moyenne :</strong>
+                            <span class="text-yellow-500 font-bold">
+                                {{ $recette->rating ?? 'Pas encore notée' }} / 5
+                            </span>
+                        </div>
+
+                        <!-- Formulaire pour noter une recette -->
+                        @auth
+                            <form action="{{ route('recettes.addRating', $recette->id) }}" method="POST" class="mb-4">
+                                @csrf
+                                <div class="flex items-center space-x-2">
+                                    <label for="note-{{ $recette->id }}" class="text-sm">Votre note :</label>
+                                    <input
+                                            type="number"
+                                            name="note"
+                                            id="note-{{ $recette->id }}"
+                                            min="0"
+                                            max="5"
+                                            step="0.1"
+                                            class="border rounded-md p-1 w-16"
+                                            required
+                                    >
+                                    <button
+                                            type="submit"
+                                            class="bg-blue-500 text-white px-2 py-1 rounded-lg hover:bg-blue-600 text-sm">
+                                        Noter
+                                    </button>
+                                </div>
+                            </form>
+                        @endauth
+
                         <div class="mb-4 flex items-center justify-between">
                             <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">{{ ucfirst($recette->categorie) }}</span>
                             <span class="text-sm text-gray-500">Pour {{ $recette->nb_personnes }} pers.</span>
@@ -95,17 +125,6 @@
                         <div class="mb-4">
                             <p><strong>Temps :</strong> {{ $recette->temps_preparation }} min</p>
                             <p><strong>Coût :</strong> {{ $recette->cout }}</p>
-                        </div>
-
-                        <div class="mb-4">
-                            <h3 class="text-sm font-semibold text-gray-700">Ingrédients :</h3>
-                            <ul class="list-disc pl-5 text-gray-600">
-                                @foreach($recette->ingredients as $ingredient)
-                                    <li>
-                                        {{ $ingredient->nom }} - {{ $ingredient->pivot->quantite }}
-                                    </li>
-                                @endforeach
-                            </ul>
                         </div>
 
                         <div class="flex justify-between items-center">

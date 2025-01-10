@@ -149,6 +149,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::prefix('recettes')->group(function () {
+        Route::get('/random', [RecetteController::class, 'showRandom'])->name('recettes.random');
+        Route::get('/top-rated', [RecetteController::class, 'topRated'])->name('recettes.top-rated');
+        Route::get('/economiques', [RecetteController::class, 'showEconomical'])->name('recettes.economiques');
+    });
+
     // Recettes
     Route::resource('recettes', RecetteController::class);
 });
@@ -163,6 +169,7 @@ Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingred
 
 Route::get('/recettes/categorie/{categorie}', [RecetteController::class, 'showByCategory'])->name('recettes.categorie');
 
-Route::get('/recettes/random', [RecetteController::class, 'showRandom'])->name('recettes.random');
-Route::get('/recettes/economiques', [RecetteController::class, 'showEconomical'])->name('recettes.economiques');
-Route::get('/recettes/top-rated', [RecetteController::class, 'topRated'])->name('recettes.top-rated');
+Route::post('/recettes/{recette}/rating', [RecetteController::class, 'addRating'])
+    ->name('recettes.addRating')
+    ->middleware(['auth', 'verified']); // S'assurer que l'utilisateur est connecté et vérifié
+

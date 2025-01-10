@@ -23,6 +23,12 @@ Bienvenue dans l'application **Les Recettes de Mamygraine**, un projet conçu po
 
 👉 [Lien vers le tag v1.3](https://gitlab.univ-artois.fr/projet-web-rr/les-recettes-de-mamygraine/-/tags/v1.3)
 
+---
+
+## ✨ Version **v1.4** :
+
+👉 [Lien vers le tag v1.4](https://gitlab.univ-artois.fr/projet-web-rr/les-recettes-de-mamygraine/-/tags/v1.4)
+
 ## 🛠️ Configuration et Installation
 
 ### Prérequis

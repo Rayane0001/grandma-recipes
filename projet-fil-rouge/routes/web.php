@@ -160,3 +160,9 @@ Route::post('/logout', function () {
 })->middleware('auth')->name('logout');
 
 Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients.index');
+
+Route::get('/recettes/categorie/{categorie}', [RecetteController::class, 'showByCategory'])->name('recettes.categorie');
+
+Route::get('/recettes/random', [RecetteController::class, 'showRandom'])->name('recettes.random');
+Route::get('/recettes/economiques', [RecetteController::class, 'showEconomical'])->name('recettes.economiques');
+Route::get('/recettes/top-rated', [RecetteController::class, 'topRated'])->name('recettes.top-rated');

@@ -15,6 +15,22 @@
             <p class="text-center text-gray-700 mb-6">Non connecté</p>
         @endif
 
+        <!-- Liens vers les nouvelles fonctionnalités -->
+        <div class="mb-8 flex flex-wrap justify-center space-x-4">
+            <a href="{{ route('recettes.random') }}"
+               class="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-2 px-4 rounded-lg">
+                Recettes aléatoires
+            </a>
+            <a href="{{ route('recettes.top-rated') }}"
+               class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-lg">
+                Recettes mieux notées
+            </a>
+            <a href="{{ route('recettes.economiques') }}"
+               class="bg-teal-500 hover:bg-teal-600 text-white font-semibold py-2 px-4 rounded-lg">
+                Recettes économiques
+            </a>
+        </div>
+
         <!-- Bouton pour ajouter une nouvelle recette -->
         @can('create', Recette::class)
             <div class="flex justify-center mb-8">

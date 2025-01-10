@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('temps_preparation')->nullable();
             $table->integer('nb_personnes')->nullable();
             $table->decimal('cout', 8, 2)->nullable();
+            $table->float('rating', 2, 1)->default(0); // Colonne pour le rating (par défaut à 0)
             $table->string('image')->nullable(); // Colonne pour l'image
             $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Colonne pour l'utilisateur
             $table->timestamps();

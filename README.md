@@ -37,7 +37,7 @@ Voici un aperçu de l'application **Les Recettes de Mamygraine** :
 
 ## ✨ Version **v1.4** :
 
-👉 [Lien vers le tag v1.4](https://gitlab.univ-artois.fr/projet-web-rr/les-recettes-de-mamygraine/-/tags/v1.4)
+👉 [Lien vers le tag v1.4](https://gitlab.univ-artois.fr/projet-web-rr/les-recettes-de-mamygraine/-/tags/1.4)
 
 ## 🛠️ Configuration et Installation
 

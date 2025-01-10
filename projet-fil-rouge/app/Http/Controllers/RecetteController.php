@@ -25,8 +25,8 @@ class RecetteController extends Controller
         $categories = Recette::select('categorie')->distinct()->pluck('categorie');
 
         $recettes = $categorie === 'All'
-            ? Recette::all()
-            : Recette::where('categorie', $categorie)->get();
+            ? Recette::with('user')->get()
+            : Recette::with('user')->where('categorie', $categorie)->get();
 
         return view('recettes.index', compact('recettes', 'categories', 'categorie'));
     }
@@ -54,7 +54,7 @@ class RecetteController extends Controller
             'temps_preparation' => 'required|integer|min:1',
             'nb_personnes' => 'required|integer|min:1',
             'cout' => 'required|numeric|min:1|max:5',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
@@ -99,7 +99,7 @@ class RecetteController extends Controller
             'temps_preparation' => 'required|integer|min:1',
             'nb_personnes' => 'required|integer|min:1',
             'cout' => 'required|numeric|min:1|max:5',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
@@ -121,6 +121,12 @@ class RecetteController extends Controller
     public function destroy(Recette $recette)
     {
         $this->authorize('delete', $recette);
+
+        // Supprimer l'image associée à la recette si elle existe
+        if ($recette->image) {
+            \Storage::disk('public')->delete($recette->image);
+        }
+
         $recette->delete();
 
         return redirect()->route('recettes.index')->with('success', 'Recette supprimée avec succès.');

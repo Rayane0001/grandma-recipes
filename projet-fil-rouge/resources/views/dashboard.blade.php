@@ -1,3 +1,10 @@
+<x-app :titre="'Dashboard'">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Bienvenue sur le Dashboard</h1>
+        <p class="mt-4 text-center">Vous avez réussi à accéder au dashboard grâce à la vérification de votre email.</p>
+    </div>
+</x-app>
+
 <div class="dashboard-container">
     <h1 class="text-3xl font-bold text-center mb-6">Bienvenue sur le tableau de bord, <span class="text-blue-600">{{ Auth::user()->name }}</span> !</h1>
 

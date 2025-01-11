@@ -45,6 +45,7 @@ Route::middleware('guest')->group(function () {
     })->name('login.post');
 
     // Register POST
+// Register POST
     Route::post('/register', function (Request $request) {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -52,14 +53,16 @@ Route::middleware('guest')->group(function () {
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        \App\Models\User::create([
+        $user = \App\Models\User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => bcrypt($validated['password']),
             'role' => 'user', // Assigne 'user' par défaut
         ]);
 
-        return redirect()->route('login')->with('success', 'Compte créé avec succès. Veuillez vous connecter.');
+        $user->sendEmailVerificationNotification(); // Envoi de l'email de vérification
+
+        return redirect()->route('login')->with('success', 'Compte créé avec succès. Veuillez vérifier votre email avant de vous connecter.');
     })->name('register.post');
 });
 
@@ -92,3 +95,27 @@ Route::post('/logout', function () {
     auth()->logout();
     return redirect()->route('login')->with('success', 'Vous êtes déconnecté.');
 })->middleware('auth')->name('logout');
+
+// Routes protégées par authentication et vérification d'email
+Route::middleware(['auth', 'verified'])->group(function () {
+    // Page d'accueil et pages statiques
+    Route::get('/', function () {
+        return view('statiques.accueil', ['titre' => 'Accueil']);
+    })->name('accueil');
+
+    Route::get('/presentation', function () {
+        return view('statiques.presentation', ['titre' => 'Présentation']);
+    })->name('presentation');
+
+    Route::get('/contact', function () {
+        return view('statiques.contact', ['titre' => 'Contact']);
+    })->name('contact');
+
+    // Tableau de bord protégé avec vérification d'email
+    Route::get('/dashboard', function () {
+        return view('dashboard', ['titre' => 'Tableau de bord']);
+    })->name('dashboard');
+
+    // Routes resource pour les recettes
+    Route::resource('recettes', RecetteController::class);
+});

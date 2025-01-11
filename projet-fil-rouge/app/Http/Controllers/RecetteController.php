@@ -9,9 +9,6 @@ class RecetteController extends Controller
 {
     /**
      * Affiche la liste des recettes.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\View\View
      */
     public function index(Request $request)
     {
@@ -27,8 +24,6 @@ class RecetteController extends Controller
 
     /**
      * Affiche le formulaire de création d'une nouvelle recette.
-     *
-     * @return \Illuminate\View\View
      */
     public function create()
     {
@@ -38,9 +33,6 @@ class RecetteController extends Controller
 
     /**
      * Enregistre une nouvelle recette dans la base de données.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(Request $request)
     {
@@ -53,20 +45,22 @@ class RecetteController extends Controller
             'temps_preparation' => 'nullable|integer',
             'nb_personnes' => 'nullable|integer',
             'cout' => 'nullable|numeric',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
-        $recette = new Recette($validated);
-        $recette->user_id = auth()->id();
-        $recette->save();
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')->store('recettes', 'public');
+        }
+
+        $validated['user_id'] = auth()->id();
+
+        Recette::create($validated);
 
         return redirect()->route('recettes.index')->with('success', 'Recette créée avec succès.');
     }
 
     /**
      * Affiche les détails d'une recette spécifique.
-     *
-     * @param  \App\Models\Recette  $recette
-     * @return \Illuminate\View\View
      */
     public function show(Recette $recette)
     {
@@ -75,9 +69,6 @@ class RecetteController extends Controller
 
     /**
      * Affiche le formulaire d'édition d'une recette existante.
-     *
-     * @param  \App\Models\Recette  $recette
-     * @return \Illuminate\View\View
      */
     public function edit(Recette $recette)
     {
@@ -87,10 +78,6 @@ class RecetteController extends Controller
 
     /**
      * Met à jour une recette existante dans la base de données.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Recette  $recette
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function update(Request $request, Recette $recette)
     {
@@ -103,7 +90,16 @@ class RecetteController extends Controller
             'temps_preparation' => 'nullable|integer',
             'nb_personnes' => 'nullable|integer',
             'cout' => 'nullable|numeric',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
+
+        if ($request->hasFile('image')) {
+            // Supprimer l'ancienne image si elle existe
+            if ($recette->image) {
+                \Storage::disk('public')->delete($recette->image);
+            }
+            $validated['image'] = $request->file('image')->store('recettes', 'public');
+        }
 
         $recette->update($validated);
 
@@ -112,9 +108,6 @@ class RecetteController extends Controller
 
     /**
      * Supprime une recette existante de la base de données.
-     *
-     * @param  \App\Models\Recette  $recette
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function destroy(Recette $recette)
     {

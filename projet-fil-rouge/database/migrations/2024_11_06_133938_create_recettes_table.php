@@ -9,7 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('recettes', function (Blueprint $table) {
             $table->id();
@@ -19,7 +19,8 @@ return new class extends Migration
             $table->integer('temps_preparation')->nullable();
             $table->integer('nb_personnes')->nullable();
             $table->decimal('cout', 8, 2)->nullable();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->string('image')->nullable(); // Colonne pour l'image
+            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Colonne pour l'utilisateur
             $table->timestamps();
         });
     }

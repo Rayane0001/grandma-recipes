@@ -1,53 +1,49 @@
+<!-- resources/views/recettes/create.blade.php -->
+
 <x-app :titre="'Ajouter une Recette'">
-    <h1>Ajouter une Nouvelle Recette</h1>
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Ajouter une Nouvelle Recette</h1>
 
-    @auth
-        <!-- Formulaire d'ajout de recette uniquement pour les utilisateurs connectés -->
-        @can('create', \App\Models\Recette::class)
-            <form action="{{ route('recettes.store') }}" method="POST">
-                @csrf
+        <form action="{{ route('recettes.store') }}" method="POST" enctype="multipart/form-data" class="max-w-lg mx-auto bg-white p-6 rounded shadow-md">
+            @csrf
 
-                <div>
-                    <label for="nom">Nom de la recette</label>
-                    <input type="text" id="nom" name="nom" required>
-                </div>
+            <div class="mb-4">
+                <label for="nom" class="block text-gray-700 font-semibold mb-2">Nom</label>
+                <input type="text" name="nom" id="nom" value="{{ old('nom') }}" required class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                @error('nom')
+                <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
 
-                <div>
-                    <label for="description">Description</label>
-                    <textarea id="description" name="description" required></textarea>
-                </div>
+            <div class="mb-4">
+                <label for="description" class="block text-gray-700 font-semibold mb-2">Description</label>
+                <textarea name="description" id="description" rows="4" required class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('description') }}</textarea>
+                @error('description')
+                <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
 
-                <div>
-                    <label for="categorie">Catégorie</label>
-                    <input type="text" id="categorie" name="categorie" required>
-                </div>
+            <div class="mb-4">
+                <label for="categorie" class="block text-gray-700 font-semibold mb-2">Catégorie</label>
+                <input type="text" name="categorie" id="categorie" value="{{ old('categorie') }}" required class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                @error('categorie')
+                <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
 
-                <div>
-                    <label for="temps_preparation">Temps de préparation (en minutes)</label>
-                    <input type="number" id="temps_preparation" name="temps_preparation" min="1">
-                </div>
+            <div class="mb-4">
+                <label for="image" class="block text-gray-700 font-semibold mb-2">Image (optionnel)</label>
+                <input type="file" name="image" id="image" accept="image/*" class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                @error('image')
+                <span class="text-red-500 text-sm">{{ $message }}</span>
+                @enderror
+            </div>
 
-                <div>
-                    <label for="nb_personnes">Nombre de personnes</label>
-                    <input type="number" id="nb_personnes" name="nb_personnes" min="1">
-                </div>
-
-                <div>
-                    <label for="cout">Coût (1 à 5)</label>
-                    <input type="number" id="cout" name="cout" min="1" max="5">
-                </div>
-
-                <button type="submit">Enregistrer</button>
-            </form>
-        @else
-            <p>Vous n'êtes pas autorisé à ajouter une recette.</p>
-        @endcan
-    @endauth
-
-    @guest
-        <!-- Message si l'utilisateur n'est pas connecté -->
-        <p>Vous devez être connecté pour ajouter une recette.</p>
-        <a href="{{ route('login') }}">Se connecter</a> ou
-        <a href="{{ route('register') }}">S'enregistrer</a>
-    @endguest
+            <div class="flex justify-center">
+                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded">
+                    Ajouter
+                </button>
+            </div>
+        </form>
+    </div>
 </x-app>

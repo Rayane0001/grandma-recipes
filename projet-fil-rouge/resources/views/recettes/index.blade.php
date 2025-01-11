@@ -1,86 +1,84 @@
 <x-app :titre="'Liste des Recettes'">
-    <h1>Liste des Recettes</h1>
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">Liste des Recettes</h1>
 
-    <!-- Debug : Affiche le rôle et les permissions -->
-    @if(auth()->check())
-        <p>Rôle actuel : {{ auth()->user()->role->value ?? 'Aucun' }}</p>
-        <p>Test - Peut créer : {{ auth()->user()->can('create', \App\Models\Recette::class) ? 'Oui' : 'Non' }}</p>
-        <p>Test - Peut modifier : {{ $recettes->isNotEmpty() && auth()->user()->can('update', $recettes->first()) ? 'Oui' : 'Non' }}</p>
-        <p>Test - Peut supprimer : {{ $recettes->isNotEmpty() && auth()->user()->can('delete', $recettes->first()) ? 'Oui' : 'Non' }}</p>
-    @else
-        <p>Non connecté</p>
-    @endif
-
-    @can('create', App\Models\Recette::class)
-        <p>Création autorisée</p>
-    @else
-        <p>Création refusée : rôle {{ auth()->check() ? auth()->user()->role->value : 'Aucun' }}</p>
-    @endcan
-
-    <!-- Bouton Ajouter -->
-    <div style="text-align: center; margin: 20px;">
-        @can('create', App\Models\Recette::class)
-            <a href="{{ route('recettes.create') }}" style="background-color: #4CAF50; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">Ajouter une nouvelle recette</a>
-        @endcan
-    </div>
-
-    <!-- Filtrage des recettes -->
-    <form method="GET" action="{{ route('recettes.index') }}" style="text-align: center; margin-bottom: 20px;">
-        <label for="categorie">Filtrer par catégorie :</label>
-        <select name="categorie" id="categorie" onchange="this.form.submit()">
-            <option value="All" {{ $categorie === 'All' ? 'selected' : '' }}>Toutes</option>
-            @foreach ($categories as $cat)
-                <option value="{{ $cat }}" {{ $categorie === $cat ? 'selected' : '' }}>{{ $cat }}</option>
-            @endforeach
-        </select>
-    </form>
-
-    <!-- Liste des Recettes -->
-    <div class="table-container">
-        @if ($recettes->isEmpty())
-            <p style="text-align: center; color: #666; padding: 20px;">Aucune recette disponible.</p>
+        <!-- Informations de débogage -->
+        @if(auth()->check())
+            <div class="mb-4 text-center">
+                <p class="text-gray-700">Rôle actuel : <span class="font-semibold">{{ auth()->user()->role->value ?? 'Aucun' }}</span></p>
+                <p class="text-gray-700">Peut créer : <span class="font-semibold">{{ auth()->user()->can('create', \App\Models\Recette::class) ? 'Oui' : 'Non' }}</span></p>
+                <p class="text-gray-700">Peut modifier : <span class="font-semibold">{{ $recettes->isNotEmpty() && auth()->user()->can('update', $recettes->first()) ? 'Oui' : 'Non' }}</span></p>
+                <p class="text-gray-700">Peut supprimer : <span class="font-semibold">{{ $recettes->isNotEmpty() && auth()->user()->can('delete', $recettes->first()) ? 'Oui' : 'Non' }}</span></p>
+            </div>
         @else
-            <table>
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nom</th>
-                    <th>Description</th>
-                    <th>Catégorie</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                @foreach ($recettes as $recette)
-                    <tr>
-                        <td>{{ $recette->id }}</td>
-                        <td>{{ $recette->nom }}</td>
-                        <td>{{ $recette->description }}</td>
-                        <td>{{ $recette->categorie }}</td>
-                        <td>
-                            <a href="{{ route('recettes.show', $recette->id) }}">Détails</a>
-
-                            @can('update', $recette)
-                                | <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a>
-                            @else
-                                | <span>Modifier (non autorisé)</span>
-                            @endcan
-
-                            @can('delete', $recette)
-                                | <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="button" onclick="confirmDelete({{ $recette->id }})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px;">Supprimer</button>
-                                </form>
-                            @else
-                                | <span>Supprimer (non autorisé)</span>
-                            @endcan
-                        </td>
-                    </tr>
-                @endforeach
-                </tbody>
-            </table>
+            <p class="text-center text-gray-700 mb-4">Non connecté</p>
         @endif
+
+        @can('create', App\Models\Recette::class)
+            <div class="flex justify-center mb-6">
+                <a href="{{ route('recettes.create') }}" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded">
+                    Ajouter une nouvelle recette
+                </a>
+            </div>
+        @else
+            <p class="text-center text-red-500 mb-6">Création refusée : rôle {{ auth()->check() ? auth()->user()->role->value : 'Aucun' }}</p>
+        @endcan
+
+        <!-- Filtrage des recettes -->
+        <div class="flex justify-center mb-8">
+            <form method="GET" action="{{ route('recettes.index') }}" class="flex items-center space-x-4">
+                <label for="categorie" class="text-gray-700 font-medium">Filtrer par catégorie :</label>
+                <select name="categorie" id="categorie" onchange="this.form.submit()" class="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="All" {{ $categorie === 'All' ? 'selected' : '' }}>Toutes</option>
+                    @foreach ($categories as $cat)
+                        <option value="{{ $cat }}" {{ $categorie === $cat ? 'selected' : '' }}>{{ ucfirst($cat) }}</option>
+                    @endforeach
+                </select>
+            </form>
+        </div>
+
+        <!-- Liste des Recettes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            @forelse ($recettes as $recette)
+                <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                    @if($recette->image)
+                        <img src="{{ asset('storage/' . $recette->image) }}" alt="{{ $recette->nom }}" class="w-full h-48 object-cover">
+                    @else
+                        <img src="{{ asset('images/default.png') }}" alt="Image par défaut" class="w-full h-48 object-cover">
+                    @endif
+
+                    <div class="p-4">
+                        <h2 class="text-xl font-semibold mb-2">{{ $recette->nom }}</h2>
+                        <p class="text-gray-600 mb-2">{{ Str::limit($recette->description, 100, '...') }}</p>
+                        <p class="text-blue-500 font-medium mb-4">{{ ucfirst($recette->categorie) }}</p>
+                        <div class="flex justify-between items-center">
+                            <a href="{{ route('recettes.show', $recette->id) }}" class="text-blue-500 hover:underline">Détails</a>
+                            <div class="flex space-x-2">
+                                @can('update', $recette)
+                                    <a href="{{ route('recettes.edit', $recette->id) }}" class="text-yellow-500 hover:underline">Modifier</a>
+                                @else
+                                    <span class="text-gray-400">Modifier</span>
+                                @endcan
+
+                                @can('delete', $recette)
+                                    <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="button" onclick="confirmDelete({{ $recette->id }})" class="text-red-500 hover:underline">
+                                            Supprimer
+                                        </button>
+                                    </form>
+                                @else
+                                    <span class="text-gray-400">Supprimer</span>
+                                @endcan
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <p class="text-center text-gray-700 col-span-full">Aucune recette disponible.</p>
+            @endforelse
+        </div>
     </div>
 
     <!-- SweetAlert2 CDN -->

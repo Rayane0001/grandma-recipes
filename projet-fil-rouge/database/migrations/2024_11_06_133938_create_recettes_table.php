@@ -9,17 +9,17 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
         Schema::create('recettes', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
             $table->text('description');
             $table->string('categorie');
-            $table->string('visuel')->nullable();
             $table->integer('temps_preparation')->nullable();
             $table->integer('nb_personnes')->nullable();
-            $table->integer('cout')->nullable();
+            $table->decimal('cout', 8, 2)->nullable();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

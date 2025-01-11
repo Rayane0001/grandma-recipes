@@ -3,13 +3,19 @@
 
     <!-- Debug : Affiche le rôle et les permissions -->
     @if(auth()->check())
-        <p>Rôle actuel : {{ auth()->user()->role ?? 'Aucun' }}</p>
-        <p>Test - Peut créer : {{ auth()->user()->can('create', App\Models\Recette::class) ? 'Oui' : 'Non' }}</p>
+        <p>Rôle actuel : {{ auth()->user()->role->value ?? 'Aucun' }}</p>
+        <p>Test - Peut créer : {{ auth()->user()->can('create', \App\Models\Recette::class) ? 'Oui' : 'Non' }}</p>
         <p>Test - Peut modifier : {{ $recettes->isNotEmpty() && auth()->user()->can('update', $recettes->first()) ? 'Oui' : 'Non' }}</p>
         <p>Test - Peut supprimer : {{ $recettes->isNotEmpty() && auth()->user()->can('delete', $recettes->first()) ? 'Oui' : 'Non' }}</p>
     @else
         <p>Non connecté</p>
     @endif
+
+    @can('create', App\Models\Recette::class)
+        <p>Création autorisée</p>
+    @else
+        <p>Création refusée : rôle {{ auth()->check() ? auth()->user()->role->value : 'Aucun' }}</p>
+    @endcan
 
     <!-- Bouton Ajouter -->
     <div style="text-align: center; margin: 20px;">
@@ -54,23 +60,21 @@
                         <td>
                             <a href="{{ route('recettes.show', $recette->id) }}">Détails</a>
 
-                            @auth
-                                @can('update', $recette)
-                                    | <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a>
-                                @else
-                                    | <span>Modifier (non autorisé)</span>
-                                @endcan
+                            @can('update', $recette)
+                                | <a href="{{ route('recettes.edit', $recette->id) }}">Modifier</a>
+                            @else
+                                | <span>Modifier (non autorisé)</span>
+                            @endcan
 
-                                @can('delete', $recette)
-                                    | <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="button" onclick="confirmDelete({{ $recette->id }})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px;">Supprimer</button>
-                                    </form>
-                                @else
-                                    | <span>Supprimer (non autorisé)</span>
-                                @endcan
-                            @endauth
+                            @can('delete', $recette)
+                                | <form id="delete-form-{{ $recette->id }}" action="{{ route('recettes.destroy', $recette->id) }}" method="POST" style="display: inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="button" onclick="confirmDelete({{ $recette->id }})" style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 5px;">Supprimer</button>
+                                </form>
+                            @else
+                                | <span>Supprimer (non autorisé)</span>
+                            @endcan
                         </td>
                     </tr>
                 @endforeach
@@ -79,24 +83,25 @@
         @endif
     </div>
 
+    <!-- SweetAlert2 CDN -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-</x-app>
 
-<script>
-    function confirmDelete(recetteId) {
-        Swal.fire({
-            title: 'Êtes-vous sûr ?',
-            text: "Cette action est irréversible.",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Oui, supprimer',
-            cancelButtonText: 'Annuler'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                document.getElementById(`delete-form-${recetteId}`).submit();
-            }
-        });
-    }
-</script>
+    <script>
+        function confirmDelete(recetteId) {
+            Swal.fire({
+                title: 'Êtes-vous sûr ?',
+                text: "Cette action est irréversible.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Oui, supprimer',
+                cancelButtonText: 'Annuler'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById(`delete-form-${recetteId}`).submit();
+                }
+            });
+        }
+    </script>
+</x-app>

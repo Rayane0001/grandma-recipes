@@ -3,22 +3,26 @@
 namespace App\Providers;
 
 use App\Models\Recette;
-use App\Policies\TachePolicy;
+use App\Policies\RecettePolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
 {
     /**
-     * Les politiques du modèle.
+     * Les mappings des policies pour l'application.
+     *
+     * @var array
      */
     protected $policies = [
-        Recette::class => TachePolicy::class, // Associe TachePolicy à Recette
+        Recette::class => RecettePolicy::class,
     ];
 
     /**
-     * Enregistre les politiques.
+     * Enregistrer les policies.
+     *
+     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         $this->registerPolicies();
     }

@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
         // Appelle le UsersSeeder pour créer les utilisateurs
         $this->call([
             UsersSeeder::class,
+            RecetteSeeder::class, // Crée les recettes associées
         ]);
 
         \App\Models\User::factory()->create([

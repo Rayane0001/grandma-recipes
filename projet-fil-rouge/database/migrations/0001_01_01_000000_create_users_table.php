@@ -18,10 +18,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-
-            // Rôle avec un champ string pour plus de flexibilité
             $table->string('role')->default('visiteur');
-
             $table->rememberToken();
             $table->timestamps();
         });

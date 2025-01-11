@@ -25,12 +25,15 @@ class User extends Authenticatable
 
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-        'role' => Role::class,  // Ajout du cast pour le rôle
+        'role' => Role::class, // Cast en énumération
     ];
 
     public function recettes()
     {
         return $this->hasMany(Recette::class);
     }
+
+    protected $attributes = [
+        'role' => 'user', // Par défaut, tout utilisateur enregistré est un utilisateur
+    ];
 }

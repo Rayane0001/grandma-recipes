@@ -10,9 +10,9 @@
 
 <div align="center">
 
-| Homepage | Recipes |
-|:---:|:---:|
-| ![Homepage](projet-fil-rouge/images/mamylens.png) | ![Recipes](projet-fil-rouge/images/recettes.png) |
+|             Homepage             |             Recipes             |
+|:--------------------------------:|:-------------------------------:|
+| ![Homepage](images/mamylens.png) | ![Recipes](images/recettes.png) |
 
 </div>
 
@@ -20,8 +20,8 @@
 
 ```bash
 # Clone and setup
-git clone https://github.com/Rayane0001/mamygraine-recipes.git
-cd mamygraine-recipes
+git clone https://github.com/Rayane0001/grandma-recipes.git
+cd grandma-recipes
 
 # Install and configure
 composer install && npm install
@@ -74,6 +74,6 @@ php artisan serve
 
 **Built with Laravel & TailwindCSS**
 
-[⭐ Star this repository](https://github.com/Rayane0001/mamygraine-recipes)
+[⭐ Star this repository](https://github.com/Rayane0001/grandma-recipes)
 
 </div>

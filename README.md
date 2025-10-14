@@ -1,137 +1,79 @@
-# 📖 Les Recettes de Mamygraine
-> **Par Rousseau Rayane - Groupe A2**
+# 📖 Mamygraine's Recipes
 
-Bienvenue dans l'application **Les Recettes de Mamygraine**, un projet conçu pour gérer vos recettes favorites de manière simple et intuitive. Ce projet est développé en utilisant **Laravel** et repose sur les principes modernes de développement web.
+> **Laravel-based recipe management application with modern UI, categorization, and role-based access control.**
 
----
+[![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)](https://php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-10.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind-3.x-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
-### Aperçu du site
+## Preview
 
-Voici un aperçu de l'application **Les Recettes de Mamygraine** :
+<div align="center">
 
-#### Page d'accueil
-![Page d'accueil](projet-fil-rouge/images/mamylens.png)
+| Homepage | Recipes |
+|:---:|:---:|
+| ![Homepage](projet-fil-rouge/images/mamylens.png) | ![Recipes](projet-fil-rouge/images/recettes.png) |
 
-#### Page recettes
-![Page recettes](projet-fil-rouge/images/recettes.png)
+</div>
 
-## ✨ Versions
+## 🚀 Quick Start
 
-### Version **v1.1** :
+```bash
+# Clone and setup
+git clone https://github.com/Rayane0001/mamygraine-recipes.git
+cd mamygraine-recipes
 
-👉 [Lien vers le tag v1.1](https://gitlab.univ-artois.fr/projet-web-rr/les-recettes-de-mamygraine/-/tags/v1.1)
+# Install and configure
+composer install && npm install
+cp .env.example .env
+php artisan key:generate
 
----
+# Database and assets
+php artisan migrate --seed
+npm run build
 
-### Version **v1.2** :
-
-👉 [Lien vers le tag v1.2](https://gitlab.univ-artois.fr/projet-web-rr/les-recettes-de-mamygraine/-/tags/v1.2)
-
----
-
-### Version **v1.3** :
-
-👉 [Lien vers le tag v1.3](https://gitlab.univ-artois.fr/projet-web-rr/les-recettes-de-mamygraine/-/tags/v1.3)
-
----
-
-## ✨ Version **v1.4** :
-
-👉 [Lien vers le tag v1.4](https://gitlab.univ-artois.fr/projet-web-rr/les-recettes-de-mamygraine/-/tags/1.4)
-
-## 🛠️ Configuration et Installation
-
-### Prérequis
-- **PHP >= 8.1**
-- **Composer**
-- **Node.js** et **npm**
-
-### Étapes pour démarrer le projet
-
-1. **Clonez le projet**
-   ```bash
-   git clone https://gitlab.univ-artois.fr/projet-web-rr/les-recettes-de-mamygraine.git
-   cd les-recettes-de-mamygraine
-   ```
-
-2. **Installez les dépendances PHP avec Composer**
-   ```bash
-   composer install
-   ```
-
-3. **Installez les dépendances JavaScript avec npm**
-   ```bash
-   npm install
-   ```
-
-4. **Configurez votre environnement**
-- Dupliquez le fichier `.env.example` et renommez-le en `.env`.
-   ```bash
-    cp .env.example .env
-   ```
-
-
-5. **Générez la clé d'application Laravel**
-   ```bash
-   php artisan key:generate
-   ```
-
-6. **Exécutez les migrations et seeders**
-   ```bash
-   php artisan migrate --seed
-   ```
-
-7. **Lancez le serveur local**
-   ```bash
-   php artisan serve
-   ```
-
-8. **Compilez les assets Frontend**
-    ```bash
-    npm run dev
-    ```
-
----
-
-## 🚀 Démarrage rapide
-
-- Une fois le serveur lancé, accédez à l'application via [http://127.0.0.1:8000](http://127.0.0.1:8000).
-- Pour accéder aux fonctionnalités protégées, créez un compte ou connectez-vous via le formulaire d'authentification.
-
----
-
-## 📁 Structure du projet
-
-Voici un aperçu de la structure principale du projet Laravel :
-
-```
-├── app/                # Contient la logique métier (MVC)
-├── resources/          # Contient les vues (Blade) et assets frontend
-├── routes/             # Contient les fichiers de routage (web.php)
-├── database/           # Contient les migrations, seeders, factories
-├── public/             # Contient les fichiers accessibles publiquement
-├── .env                # Fichier de configuration d'environnement
+# Start server
+php artisan serve
 ```
 
+**Access:** `http://127.0.0.1:8000`
+
+### Admin Access
+- **Email:** `robert.duchmol@domain.fr`
+- **Password:** `GrosSecret`
+
+## ✨ Features
+
+📝 **Recipe Management** - Full CRUD operations  
+🏷️ **Categorization** - Search and filter by category  
+🎨 **Modern UI** - TailwindCSS responsive design  
+🔐 **Authentication** - User registration and role-based permissions  
+⚡ **Optimized Assets** - Laravel Mix compilation  
+👥 **User Management** - Secure validation and authorization
+
+## 🏗️ Structure
+
+```
+├── app/                # Business logic (MVC)
+├── resources/          # Blade views & frontend assets
+├── routes/             # Route definitions (web.php)
+├── database/           # Migrations, seeders, factories
+├── public/             # Public assets
+└── .env                # Environment configuration
+```
+
+## 🛠️ Tech Stack
+
+**Backend:** Laravel 10.x, PHP 8.1+, MySQL/SQLite  
+**Frontend:** Blade Templates, TailwindCSS, Laravel Mix  
+**Tools:** Composer, NPM, Artisan CLI
+
 ---
 
-## 🧩 Fonctionnalités clés
+<div align="center">
 
-- **Gestion des recettes** : Ajout, modification, suppression, affichage.
-- **Catégorisation des recettes** : Recherche et filtrage par catégorie.
-- **Interface utilisateur moderne** : Conçue avec TailwindCSS pour une expérience fluide.
-- **Sécurité** : Gestion des utilisateurs avec validation, connexion et permissions.
-- **Performances** : Optimisation des assets avec Laravel Mix.
+**Built with Laravel & TailwindCSS**
 
-### Accès Administrateur
+[⭐ Star this repository](https://github.com/Rayane0001/mamygraine-recipes)
 
-L'accès est variable en fonction du rôle. Vous pouvez accéder à un utilisateur admin avec les informations suivantes :
-
-- **Email** : `robert.duchmol@domain.fr`
-- **Mot de passe** : `GrosSecret`
-
----
-
-## 📚 Documentation Laravel
-
-Pour toute question concernant le framework Laravel, consultez la [documentation officielle](https://laravel.com/docs).
+</div>
